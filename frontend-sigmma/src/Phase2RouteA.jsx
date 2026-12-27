@@ -6,6 +6,7 @@ import { TECH_GROUPS } from "./marTechniques";
 import { useCasesStore } from "./store/useCasesStore.js";
 import { SCENARIO_INFO } from "./phase2Scenarios.js";
 import RutaBPanel from "./rutaB/RutaBPanel.jsx";
+import { repartirPesos, textoSinDatos } from "./wlc.js";
 
 // Mapeo: módulos del cat&aacute;logo -> m&oacute;dulos legacy de tu Fase 1
 const LEGACY_MODULE_MAP = {
@@ -2261,6 +2262,8 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
     if (!criteriaIds.length) return null;
     const summaryById = new Map(summaryRows.map((row) => [row.id, row]));
     const labelById = new Map(CRITERIA_TABLE.map((c) => [c.id, c.label || c.id]));
+    const reparto = repartirPesos(routeAScoreWeightMap, summaryById);
+    if (!reparto.hayResultado) return null;
     const rows = [];
     const totals = WLC_GROUP_KEYS.reduce((acc, key) => {
       acc[key] = 0;
@@ -2268,9 +2271,7 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
     }, {});
     for (const cid of criteriaIds) {
       const summary = summaryById.get(cid) || {};
-      const rawWeight = routeAScoreWeightMap.get(cid);
-
-      const weight = Number.isFinite(Number(rawWeight)) ? Number(rawWeight) : 0;
+      const weight = reparto.pesos.get(cid) || 0;
       let totalScore = 0;
       const scores = {};
       const groupRawScores = {};
@@ -2288,6 +2289,7 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
         id: cid,
         label: labelById.get(cid) || cid,
         weight,
+        sinDatos: reparto.sinDatos.some((c) => c.id === cid),
         scores,
         groupScores: groupRawScores,
         total: totalScore,
@@ -2308,6 +2310,7 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
     return {
       rows,
       commitTotals: { ...totals },
+      sinDatos: reparto.sinDatos,
       aggregateTotal,
     };
   }, [routeAScoreWeightMap, summaryRows]);
@@ -2376,10 +2379,11 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
           return [cid, cid === sensitivityCriterion ? wTest : w * scale];
         })
       );
+      const ajustados = repartirPesos(weights, summaryById).pesos;
       const scoreByGroup = ["G1", "G2", "G3"].map((gid) => {
         const key = gid.toLowerCase();
         const total = criteriaIds.reduce((acc, cid) => {
-          const w = Number(weights.get(cid) || 0);
+          const w = Number(ajustados.get(cid) || 0);
           const s = Number(summaryById.get(cid)?.[key] || 0);
           return acc + w * s;
         }, 0);
@@ -3864,15 +3868,9 @@ const renderScoreControl = (item) => {
           </p>
           <ul style={{ margin: "6px 0 0 18px", lineHeight: 1.5 }}>
             <li>
-              <span style={{ fontStyle: "italic" }}>Criterio desierto:</span> Si la totalidad de las variables de un criterio estan en estado &quot;Falta&quot;, el{" "}
-              <span style={{ position: "relative", display: "inline-block", paddingRight: "0.6em" }}>
-                S
-                <span style={{ position: "absolute", top: "-0.45em", right: 0, fontSize: "0.65em" }}>G</span>
-                <span style={{ position: "absolute", bottom: "-0.35em", right: 0, fontSize: "0.65em" }}>
-                  C<sub>i</sub>
-                </span>
-              </span>{" "}
-              se penaliza con 0, identificandose como un vacío crítico de información.
+              <span style={{ fontStyle: "italic" }}>Criterio desierto:</span> Si la totalidad de las variables de un criterio estan en estado &quot;Falta&quot;, no se le asigna 0: el
+              criterio sale del c&aacute;lculo y su peso se reparte entre los dem&aacute;s en proporci&oacute;n a sus pesos. El sistema avisa qu&eacute;
+              criterios quedaron sin evaluar y cu&aacute;nto peso representan.
             </li>
             <li>
               <span style={{ fontStyle: "italic" }}>Información parcial:</span> Si existen datos parciales, se promedian únicamente las variables disponibles y el sistema genera una alerta de confianza, indicando que el resultado tiene un margen de incertidumbre.
@@ -8427,8 +8425,15 @@ const renderScoreControl = (item) => {
                 ? manualWeightRows.map((row) => [row.id, row.weight / manualSum])
                 : pairwiseWeightRows.map((row) => [row.id, row.weight]))
             );
-            const weightById = invertHierarchyEnabled ? invertWeightMap(baseWeightById) : baseWeightById;
             const summaryById = new Map(summaryRows.map((row) => [row.id, row]));
+            const { pesos: weightById, sinDatos, hayResultado } = repartirPesos(
+              invertHierarchyEnabled ? invertWeightMap(baseWeightById) : baseWeightById,
+              summaryById
+            );
+            if (!hayResultado) {
+              return <p className="rb-aviso">No hay ningún criterio con información, así que no se puede calcular la idoneidad.</p>;
+            }
+            const idsSinDatos = new Set(sinDatos.map((c) => c.id));
             const groups = [
               { id: "G1", key: "g1", label: "G1 - Intervención de cauces" },
               { id: "G2", key: "g2", label: "G2 - Recarga por pozos" },
@@ -8448,29 +8453,6 @@ const renderScoreControl = (item) => {
             const totalById = new Map(groupResults.map((g) => [g.id, g.total]));
             const rankLabel = (rank) => (rank === 1 ? "Primero" : rank === 2 ? "Segundo" : "Tercero");
             const formatIdoneidad = (val) => (Number.isFinite(val) ? Number(val).toFixed(3) : "-");
-            const warnings = [];
-            criteriaIds.forEach((cid) => {
-              const row = summaryById.get(cid);
-              const w = Number(weightById.get(cid) || 0);
-              if (!row) return;
-              const scores = [row.g1, row.g2, row.g3].map((v) => (Number.isFinite(v) ? Number(v) : 0));
-              const allZero = scores.every((v) => v === 0);
-              if (w >= 0.25 && allZero) {
-                warnings.push({
-                  id: cid,
-                  weight: w,
-                  label: labelById.get(cid) || cid,
-                  reason: "score = 0.00 en G1, G2 y G3 por falta de informaci&oacute;n.",
-                });
-              } else if (row.status === "Falta") {
-                warnings.push({
-                  id: cid,
-                  weight: w,
-                  label: labelById.get(cid) || cid,
-                  reason: "criterio sin informaci&oacute;n suficiente (estado: Falta).",
-                });
-              }
-            });
             const rankingString = ranked.map((row) => row.id).join(" > ");
             return (
               <>
@@ -8509,7 +8491,7 @@ const renderScoreControl = (item) => {
                           return (
                             <tr key={cid} style={{ background: idx % 2 === 0 ? "#f8fafc" : "#ffffff" }}>
                               <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)", fontWeight: 700 }}>{labelById.get(cid) || cid}</td>
-                              <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>{Number.isFinite(w) ? w.toFixed(3) : "-"}</td>
+                              <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>{idsSinDatos.has(cid) ? "Sin datos" : w.toFixed(3)}</td>
                               <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>{Number.isFinite(g1) ? g1.toFixed(3) : "-"}</td>
                               <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>{Number.isFinite(c1) ? c1.toFixed(3) : "-"}</td>
                               <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>{Number.isFinite(g2) ? g2.toFixed(3) : "-"}</td>
@@ -8533,6 +8515,9 @@ const renderScoreControl = (item) => {
                     </table>
                   </div>
                 </div>
+                {sinDatos.length ? (
+                  <p className="rb-aviso">{textoSinDatos(sinDatos, (id) => labelById.get(id) || id)}</p>
+                ) : null}
                 <div style={{ marginTop: 8, fontSize: 13, fontWeight: 600 }}>
                   {invertHierarchyEnabled ? "Ranking invertido" : "Ranking actual"}: {rankingString}
                 </div>
@@ -9364,10 +9349,11 @@ const renderScoreControl = (item) => {
                       return [cid, cid === sensitivityCriterion ? wTest : w * scale];
                     })
                   );
+                  const ajustados = repartirPesos(weights, summaryById).pesos;
                   const scoreByGroup = ["G1", "G2", "G3"].map((gid) => {
                     const key = gid.toLowerCase();
                     const total = criteriaIds.reduce((acc, cid) => {
-                      const w = Number(weights.get(cid) || 0);
+                      const w = Number(ajustados.get(cid) || 0);
                       const s = Number(summaryById.get(cid)?.[key] || 0);
                       return acc + w * s;
                     }, 0);

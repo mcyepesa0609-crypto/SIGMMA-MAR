@@ -4,6 +4,7 @@ import { useCasesStore } from "./store/useCasesStore.js";
 import { TECH_GROUPS } from "./marTechniques.js";
 import { ComparacionRutas, ResultadoRutaB } from "./rutaB/ResultadoRutaB.jsx";
 import "./rutaB/rutaB.css";
+import { textoSinDatos } from "./wlc.js";
 
 const SCENARIO1_REQUIRED_IDS = ["V8", "V14", "V15", "V16", "V22", "V23"];
 const PHASE2_REQUIRED_IDS = [
@@ -915,6 +916,10 @@ export default function Resultados({ ready = false }) {
     const ranked = [...entries].sort((a, b) => b.total - a.total);
     return ranked.map((entry, index) => ({ ...entry, rank: index + 1 }));
   }, [wlcResults]);
+  const avisoSinDatos = textoSinDatos(
+    wlcResults?.sinDatos,
+    (id) => wlcResults.rows.find((row) => row.id === id)?.label || id
+  );
   const rankingString = wlcRankingRows.length ? wlcRankingRows.map((row) => row.id).join(" > ") : "";
   const topPodiumGroup = useMemo(() => {
     const winner = wlcRankingRows.find((row) => row.rank === 1);
@@ -1017,7 +1022,7 @@ export default function Resultados({ ready = false }) {
                         fontWeight: isTotalRow ? 700 : 600,
                       }}
                     >
-                      {Number.isFinite(row.weight) ? formatDecimal(row.weight, 3) : "-"}
+                      {row.sinDatos ? "Sin datos" : Number.isFinite(row.weight) ? formatDecimal(row.weight, 3) : "-"}
                     </td>
                     {WLC_DETAIL_COLUMNS.map((col) => {
                       const rawValue =
@@ -1045,6 +1050,7 @@ export default function Resultados({ ready = false }) {
             </tbody>
           </table>
         </div>
+        {avisoSinDatos ? <p className="rb-aviso">{avisoSinDatos}</p> : null}
       </div>
     );
   };
@@ -1942,7 +1948,7 @@ export default function Resultados({ ready = false }) {
           const centerX = col.x + col.width / 2;
           let value = "-";
           if (col.key === "weight") {
-            value = Number.isFinite(row.weight) ? formatDecimal(row.weight, 3) : "-";
+            value = row.sinDatos ? "Sin datos" : Number.isFinite(row.weight) ? formatDecimal(row.weight, 3) : "-";
           } else {
             const rawValue = col.type === "score" ? row.groupScores?.[col.group] : row.scores?.[col.group];
             value = formatDecimal(rawValue, 3);
@@ -1961,6 +1967,12 @@ export default function Resultados({ ready = false }) {
         doc.line(tableLeft, currentY + rowHeight + 2, tableLeft + tableWidth, currentY + rowHeight + 2);
         currentY += rowHeight + 8;
       });
+      if (avisoSinDatos) {
+        doc.setFontSize(11);
+        doc.setFont(undefined, "normal");
+        doc.setTextColor("#0f172a");
+        doc.text(doc.splitTextToSize(avisoSinDatos, tableWidth), tableLeft, currentY + 12);
+      }
       doc.addPage("a4", "portrait");
       currentOrientation = "portrait";
       tablePageWidth = doc.internal.pageSize.getWidth();
@@ -2208,6 +2220,7 @@ export default function Resultados({ ready = false }) {
     statusLabel,
     title,
     completedScenario2,
+    avisoSinDatos,
   ]);
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
