@@ -81,6 +81,21 @@ function resumenResultados(caso) {
   return partes.join(". ") || "Sin resultados";
 }
 
+const limpio = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+function Articulo({ datos: [, , titulo, pais, referencia, pendiente] }) {
+  const letras = (s) => limpio(s).replace(/[^a-z0-9]/g, "");
+  const [, antes, enlace] = /^(.*?)(https?:\/\/\S+)?$/.exec(referencia);
+  return (
+    <div className="ca-articulo">
+      <p><strong>Referencia:</strong> {antes}{enlace ? <a href={enlace} target="_blank" rel="noreferrer">{enlace}</a> : null}</p>
+      {letras(referencia).includes(letras(titulo)) ? null : <p><strong>Título registrado en la base:</strong> {titulo}</p>}
+      <p><strong>País:</strong> {pais}</p>
+      {pendiente ? <p className="rb-aviso">En este caso falta confirmar {pendiente}.</p> : null}
+    </div>
+  );
+}
+
 function Literatura() {
   const [base, setBase] = useState(null);
   const [error, setError] = useState(false);
@@ -97,9 +112,8 @@ function Literatura() {
   }, []);
 
   const filtrados = useMemo(() => {
-    const limpio = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const q = limpio(buscar.trim());
-    return (base?.casos || []).filter((c) => (!grupo || c[1] === grupo) && (!q || limpio(c.join(" ")).includes(q)));
+    return (base?.casos || []).filter((c) => (!grupo || c[1] === grupo) && (!q || limpio([...c, ...base.articulos[c[0]]].join(" ")).includes(q)));
   }, [base, buscar, grupo]);
 
   if (error) return <p className="rb-aviso">No se pudo cargar la base de casos. Revisa la conexión y recarga la página.</p>;
@@ -114,7 +128,7 @@ function Literatura() {
   const paginas = Math.max(1, Math.ceil(filtrados.length / POR_PAGINA));
   const bajarCSV = () => {
     const celda = (v) => `"${String(v).replaceAll('"', '""')}"`;
-    const filas = [["ID", "Grupo MAR", "Técnica MAR", ...base.preguntas], ...base.casos];
+    const filas = [["ID", "Grupo MAR", "Técnica MAR", ...base.preguntas, "Autor", "Año", "Título del artículo", "País", "Referencia", "Por confirmar"], ...base.casos.map((c) => [...c, ...base.articulos[c[0]]])];
     descargar("casos_MAR_literatura.csv", `\ufeff${filas.map((f) => f.map(celda).join(";")).join("\n")}`, "text/csv;charset=utf-8");
   };
 
@@ -122,13 +136,14 @@ function Literatura() {
     <div className="rb-panel">
       <h3>Casos documentados en la literatura</h3>
       <p>
-        {base.casos.length} casos reunidos en la revisión bibliográfica de la tesis. Son los mismos con los que aprendió la Ruta B. Las fuentes
-        bibliográficas consultadas se presentan en el apartado Referencias de los casos, organizadas por grupo y técnica de recarga.
+        {base.casos.length} casos reunidos en la revisión bibliográfica de la tesis. Son los mismos con los que aprendió la Ruta B. Cada
+        uno indica el artículo o informe del que se tomó: ábrelo con «Ver» para consultar la referencia completa. Un mismo artículo puede aportar
+        varios casos.
       </p>
       <div className="ca-filtros">
         <label>
           Buscar
-          <input type="search" value={buscar} placeholder="Técnica, objetivo, fuente, clima…" onChange={(e) => { setBuscar(e.target.value); setPagina(0); }} />
+          <input type="search" value={buscar} placeholder="Autor, país, técnica, clima…" onChange={(e) => { setBuscar(e.target.value); setPagina(0); }} />
         </label>
         <label>
           Grupo de técnicas
@@ -144,18 +159,20 @@ function Literatura() {
       </div>
       <div className="rb-tabla ca-tabla">
         <table>
-          <thead><tr><th>N.º</th><th>Grupo</th><th>Técnica</th>{visibles.map(([n]) => <th key={n}>{n}</th>)}<th><span className="ca-oculto">Detalle</span></th></tr></thead>
+          <thead><tr><th>N.º</th><th>Grupo</th><th>Técnica</th><th>Artículo</th>{visibles.map(([n]) => <th key={n}>{n}</th>)}<th><span className="ca-oculto">Detalle</span></th></tr></thead>
           <tbody>
             {filtrados.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA).map((c) => (
               <React.Fragment key={c[0]}>
                 <tr>
                   <td>{c[0]}</td><td>{c[1]}</td><td>{c[2]}</td>
+                  <td>{base.articulos[c[0]].slice(0, 2).join(", ")}</td>
                   {visibles.map(([n, i]) => <td key={n}>{etiqueta(c[i])}</td>)}
                   <td><button type="button" aria-expanded={abierto === c[0]} onClick={() => setAbierto(abierto === c[0] ? null : c[0])}>{abierto === c[0] ? "Cerrar" : "Ver"}</button></td>
                 </tr>
                 {abierto === c[0] ? (
                   <tr>
-                    <td colSpan={7}>
+                    <td colSpan={8}>
+                      <Articulo datos={base.articulos[c[0]]} />
                       <dl className="ca-ficha">
                         {base.preguntas.map((p, i) => <div key={p}><dt>{TITULO[p] || p}</dt><dd>{etiqueta(c[i + 3])}</dd></div>)}
                       </dl>

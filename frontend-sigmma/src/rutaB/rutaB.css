@@ -718,3 +718,24 @@
     padding: 7px 6px;
   }
 }
+
+.ca-articulo {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.rb-panel .ca-articulo p {
+  text-align: left;
+  margin: 0 0 6px;
+}
+
+@media (max-width: 720px) {
+  /* El detalle queda a la vista aunque la tabla se desplace hacia los lados. */
+  .ca-articulo,
+  .ca-ficha {
+    position: sticky;
+    left: 0;
+    width: calc(100vw - 88px);
+  }
+}
