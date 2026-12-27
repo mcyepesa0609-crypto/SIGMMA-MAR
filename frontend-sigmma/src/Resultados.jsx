@@ -2,7 +2,7 @@ import React, { useMemo, useCallback, useState, useEffect } from "react";
 import { CATALOG, computeRouteAScores, validateMinimumScenario, MIN_REQUIRED } from "./catalog/catalog.js";
 import { useCasesStore } from "./store/useCasesStore.js";
 import { TECH_GROUPS } from "./marTechniques.js";
-import { ordenRutaA } from "./rutaB/datos.js";
+import { ordenRutaA, resultadosRutaB } from "./rutaB/datos.js";
 import { exportarFicha } from "./rutaB/fichaRutaB.js";
 import { ComparacionRutas, PanelResultadosB } from "./rutaB/ResultadoRutaB.jsx";
 import "./rutaB/rutaB.css";
@@ -219,7 +219,7 @@ const BASE_CARD_STYLE = {
 export default function Resultados({ ready = false }) {
   const { activeCase } = useCasesStore();
   const rutaACalculada = Boolean(ordenRutaA(activeCase));
-  const resultadosRutaB = Object.values(activeCase?.phase2?.routeB || {});
+  const resultadosB = resultadosRutaB(activeCase);
   const mapUploads = activeCase?.mapUploads || {};
   const mapMeta = activeCase?.mapMeta || {};
   const title = "Fase 3 - Resultados";
@@ -2616,7 +2616,7 @@ export default function Resultados({ ready = false }) {
         </div>
       </div>
       <PanelResultadosB caso={activeCase} icono={getTechniqueIcon} />
-      {resultadosRutaB.length ? (
+      {resultadosB.length ? (
         <div className="rb-panel">
           <h3>Comparación de las dos rutas</h3>
           <ComparacionRutas caso={activeCase} />
@@ -2645,18 +2645,18 @@ export default function Resultados({ ready = false }) {
           <div style={{ marginTop: 14, fontWeight: 700, color: "#0f172a" }}>Exportar ficha técnica (PDF)</div>
           <div className="rb-fichas">
             <button type="button" disabled={!rutaACalculada} onClick={() => void handleExport()}>Ruta A</button>
-            <button type="button" disabled={!resultadosRutaB.length} onClick={() => void exportarFicha(activeCase, "rutaB")}>Ruta B</button>
+            <button type="button" disabled={!resultadosB.length} onClick={() => void exportarFicha(activeCase, "rutaB")}>Ruta B</button>
             <button
               type="button"
-              disabled={!rutaACalculada || !resultadosRutaB.length}
+              disabled={!rutaACalculada || !resultadosB.length}
               onClick={() => void handleExport((doc) => exportarFicha(activeCase, "ambas", doc))}
             >
               Ambas rutas
             </button>
           </div>
-          {!rutaACalculada || !resultadosRutaB.length ? (
+          {!rutaACalculada || !resultadosB.length ? (
             <div style={{ fontSize: 14, color: "#475569" }}>
-              {!rutaACalculada && !resultadosRutaB.length
+              {!rutaACalculada && !resultadosB.length
                 ? "Calcula al menos una ruta en la Fase 2 para exportar su ficha."
                 : `Para exportar también la Ruta ${rutaACalculada ? "B" : "A"} o las dos juntas, calcúlala en la Fase 2.`}
             </div>

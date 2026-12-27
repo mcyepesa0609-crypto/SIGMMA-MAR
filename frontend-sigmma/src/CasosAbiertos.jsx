@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { GRUPOS, ordenRutaA, porcentaje, TITULO, etiqueta } from "./rutaB/datos.js";
+import { GRUPOS, ordenRutaA, porcentaje, resultadosRutaB, TITULO, etiqueta } from "./rutaB/datos.js";
 import "./rutaB/rutaB.css";
 
 // Los casos nuevos se proponen como "issues" del repositorio de GitHub. Se publican cuando quien
@@ -27,7 +27,7 @@ function descargar(nombre, contenido, tipo) {
 function casoPublico(caso) {
   const insumos = Object.fromEntries(MODULOS.map((m) => [m, soloTextos(caso[m])]).filter(([, v]) => Object.keys(v).length));
   const rutaA = ordenRutaA(caso);
-  const rutaB = Object.values(caso.phase2?.routeB || {}).map((r) => ({
+  const rutaB = resultadosRutaB(caso).map((r) => ({
     escenario: r.escenario,
     probabilidades: r.bosque.probabilidades.map((p) => Number(p.toFixed(3))),
   }));

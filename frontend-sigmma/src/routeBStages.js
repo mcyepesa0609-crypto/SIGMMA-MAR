@@ -15,7 +15,7 @@ export const ROUTE_B_STAGES = [
     highlights: [
       "Escenario 1: 6 variables básicas",
       "Escenario 2: 17 variables intermedias",
-      "Escenario 3: 24 variables completas",
+      "Escenario 3: 23 variables completas",
       "División estratificada: 80 % entrenamiento y 20 % prueba",
     ],
     purpose: "Evaluar cuánto influye la cantidad de información en la decisión",

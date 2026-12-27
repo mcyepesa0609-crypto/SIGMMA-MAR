@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { TECH_GROUPS } from "../marTechniques";
 import {
-  ESCENARIOS, GRUPOS, TITULO, VALIDACION, completitud, decimal, etiqueta, nivelDeConfianza, ordenRutaA, porcentaje, ramaArbol, textoSensibilidad,
+  ESCENARIOS, GRUPOS, TITULO, VALIDACION, completitud, decimal, etiqueta, nivelDeConfianza, ordenRutaA, porcentaje, ramaArbol, resultadosRutaB, textoSensibilidad,
 } from "./datos.js";
 import "./rutaB.css";
 
@@ -207,7 +207,7 @@ const SECCIONES = [
 
 // Tarjeta de la Ruta B en la Fase 3, con la misma forma que la de la Ruta A.
 export function PanelResultadosB({ caso, icono }) {
-  const resultados = Object.values(caso?.phase2?.routeB || {});
+  const resultados = resultadosRutaB(caso);
   const [seccion, setSeccion] = useState(0);
   const [elegido, setElegido] = useState(null);
   const resultado = resultados.find((r) => r.escenario === elegido) || resultados[resultados.length - 1];
@@ -248,7 +248,7 @@ export function PanelResultadosB({ caso, icono }) {
 // Contraste entre el puntaje de la Ruta A y los escenarios calculados de la Ruta B.
 export function ComparacionRutas({ caso }) {
   const rutaA = ordenRutaA(caso);
-  const escenarios = Object.values(caso?.phase2?.routeB || {});
+  const escenarios = resultadosRutaB(caso);
   if (!escenarios.length) return null;
   const empate = rutaA && rutaA[0].puntaje === rutaA[1].puntaje;
   const iguales = rutaA && !empate ? escenarios.filter((r) => GRUPOS[r.bosque.ganador].id === rutaA[0].id).length : 0;

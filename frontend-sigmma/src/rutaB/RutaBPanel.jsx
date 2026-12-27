@@ -3,8 +3,8 @@ import { useCasesStore } from "../store/useCasesStore.js";
 import { ROUTE_B_STAGES } from "../routeBStages.js";
 import { cargarModelo, predecir, sensibilidad } from "./motor.js";
 import {
-  COLUMNAS, CONFIGURACION, ESCENARIOS, GRUPOS, PREGUNTA, PRUEBA, SIN_DATO, SIN_SUELO, TITULO, VALIDACION,
-  avisosDeInsumos, completitud, decimal, etiqueta, porcentaje, respuestasDesdeInsumos,
+  COLUMNAS, CONFIGURACION, CON_SUELO, ESCENARIOS, GRUPOS, PREGUNTA, PRUEBA, SIN_DATO, TITULO, VALIDACION,
+  avisosDeInsumos, completitud, decimal, etiqueta, porcentaje, respuestasDesdeInsumos, resultadosRutaB,
 } from "./datos.js";
 import { CRITERIOS, GUIA, codigo } from "./guia.js";
 import { Camino, ComparacionRutas, Confianza, Influencia, Probabilidades, Resumen, Sensibilidad, Tecnicas } from "./ResultadoRutaB.jsx";
@@ -99,7 +99,7 @@ export default function RutaBPanel({ escenarioInicial = 1, onResultados, resulta
   const [escenario, setEscenario] = useState(escenarioInicial);
   const [cargado, setCargado] = useState({ escenario: 0, modelo: null, error: false });
   const [intento, setIntento] = useState(0);
-  const [avance, setAvance] = useState(() => (Object.keys(activeCase?.phase2?.routeB || {}).length ? 6 : 1));
+  const [avance, setAvance] = useState(() => (resultadosRutaB(activeCase).length ? 6 : 1));
 
   useEffect(() => {
     let vigente = true;
@@ -114,7 +114,7 @@ export default function RutaBPanel({ escenarioInicial = 1, onResultados, resulta
   const modelo = cargado.escenario === escenario ? cargado.modelo : null;
   const propias = activeCase?.phase2?.routeBRespuestas;
   const deInsumos = useMemo(() => respuestasDesdeInsumos(activeCase), [activeCase]);
-  const resultados = activeCase?.phase2?.routeB || {};
+  const resultados = resultadosRutaB(activeCase);
 
   // Prioridad: lo que la persona respondió aquí, lo que se deduce de los insumos y, si no hay nada, "no se conoce".
   const respuestas = useMemo(() => {
@@ -156,7 +156,7 @@ export default function RutaBPanel({ escenarioInicial = 1, onResultados, resulta
     guardar((f) => ({ routeB: { ...(f.routeB || {}), [escenario]: resultado } }));
   };
 
-  const resultado = resultados[escenario];
+  const resultado = resultados.find((r) => r.escenario === escenario);
   const vigente = Boolean(resultado && modelo && modelo.preguntas.every((p) => resultado.respuestas[p] === respuestas[p]));
   const visible = vigente ? avance : Math.min(avance, 3);
   const continuar = (n) => {
@@ -350,6 +350,22 @@ export default function RutaBPanel({ escenarioInicial = 1, onResultados, resulta
             Prueba: se entrena con 80 % de los casos y se evalúa con el 20 % reservado, que son 26. Validación cruzada anidada: se repite el ejercicio
             hasta evaluar los 126 casos, sin usarlos para elegir la configuración. Esta segunda cifra es la más prudente y la que conviene citar.
           </p>
+          {escenario === 3 ? (
+            <>
+              <Tabla
+                titulo="Tabla B6. Escenario 3 con y sin la composición del suelo (validación cruzada, %)"
+                encabezados={["Variables", "Árbol", "Bosque"]}
+                filas={[
+                  ["23, sin la composición del suelo (usada aquí)", decimal(VALIDACION[3].arbol), decimal(VALIDACION[3].bosque)],
+                  ["24, con la composición del suelo (solo comparación)", decimal(CON_SUELO.arbol), decimal(CON_SUELO.bosque)],
+                ]}
+              />
+              <p>
+                La pregunta «{PREGUNTA.suelo}» quedó fuera del modelo. En la base, los 42 casos de pozos responden «No», y en algunos casos la
+                respuesta se dedujo de la técnica construida. Incluirla sube la exactitud, pero parte de esa mejora puede deberse a que anticipa el resultado.
+              </p>
+            </>
+          ) : null}
           <h4>4.2 Matrices de confusión</h4>
           <p>Muestran en qué grupos se equivoca cada modelo con los 26 casos de prueba del {nombreEscenario.toLowerCase()}. En la diagonal están los aciertos.</p>
           <div className="rb-matrices">
@@ -403,8 +419,8 @@ export default function RutaBPanel({ escenarioInicial = 1, onResultados, resulta
               <li>Aprendió de 126 casos documentados, 42 de cada grupo. Es una base pequeña: con otros casos las cifras pueden cambiar.</li>
               <li>Cada caso de la base tiene una técnica asignada. Por eso el modelo siempre propone un grupo: indica a cuál se parece más el sitio, no si la recarga es viable.</li>
               <li>
-                En el escenario 3 pesa mucho la pregunta «{PREGUNTA.suelo}». En la base, los 42 casos de pozos responden «No». Sin esa pregunta la
-                exactitud baja a {decimal(SIN_SUELO.arbol)} % en el árbol y a {decimal(SIN_SUELO.bosque)} % en el bosque.
+                Los modelos no usan la pregunta «{PREGUNTA.suelo}», porque en algunos casos esa respuesta se dedujo de la técnica construida y le
+                daría al modelo una pista del grupo que debe recomendar.
               </li>
               <li>La base registra si un estudio existe o no se conoce; no tiene casos en los que la calidad del agua se haya reportado como «No cumple».</li>
             </ul>

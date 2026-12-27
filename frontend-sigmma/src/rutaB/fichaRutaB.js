@@ -1,6 +1,6 @@
 // Fichas en PDF de la Ruta B y de la comparación entre rutas.
 import { TECH_GROUPS } from "../marTechniques";
-import { ESCENARIOS, GRUPOS, TITULO, VALIDACION, completitud, decimal, etiqueta, nivelDeConfianza, ordenRutaA, porcentaje, ramaArbol, textoSensibilidad } from "./datos.js";
+import { ESCENARIOS, GRUPOS, TITULO, VALIDACION, completitud, decimal, etiqueta, nivelDeConfianza, ordenRutaA, porcentaje, ramaArbol, resultadosRutaB, textoSensibilidad } from "./datos.js";
 
 const AZUL = [11, 60, 93];
 const TEXTO = [19, 42, 58];
@@ -9,7 +9,7 @@ const TEXTO = [19, 42, 58];
 export async function exportarFicha(caso, tipo, base) {
   const conDetalle = tipo !== "comparativa";
   const conRutaA = tipo !== "rutaB";
-  const resultados = Object.values(caso?.phase2?.routeB || {});
+  const resultados = resultadosRutaB(caso);
   const rutaA = ordenRutaA(caso);
   if (!resultados.length) {
     alert("Este caso todavía no se ha calculado con la Ruta B. Ábrelo en Metodología, Fase 2, Ruta B, y calcula.");

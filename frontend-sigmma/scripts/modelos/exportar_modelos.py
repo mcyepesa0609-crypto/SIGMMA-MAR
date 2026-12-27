@@ -23,6 +23,9 @@ SEMILLA = 42
 GRUPOS = {"Intervención de corrientes superficiales": "G1",
           "Recarga mediante pozos y perforaciones": "G2",
           "Infiltración superficial": "G3"}
+# Esta respuesta a veces se dedujo de la técnica construida, así que le daría al modelo una pista del grupo
+# que debe recomendar. Los modelos se entrenan sin ella.
+EXCLUIDA = "¿La composición del suelo permite la infiltración del agua?"
 CRITICAS_E2 = ("permeab", "porosidad", "caracteriz", "modelo", "uso final",
                "tipo de ac", "fuente", "calidad")
 
@@ -79,6 +82,7 @@ def main():
     azar, prueba = np.random.default_rng(SEMILLA), []
     for e, modelos in MODELOS.items():
         X, y = cargar(carpeta, e)
+        X = X.drop(columns=EXCLUIDA, errors="ignore")
         preguntas = list(X.columns)
         categorias = [sorted(X[c].unique()) for c in preguntas]
         datos = {"escenario": e, "casos": len(X), "preguntas": preguntas, "categorias": categorias, "modelos": {}}

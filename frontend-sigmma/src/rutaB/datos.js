@@ -10,7 +10,7 @@ export const GRUPOS = [
 export const ESCENARIOS = [
   { id: 1, nombre: "Escenario 1", detalle: "6 variables", texto: "Información básica" },
   { id: 2, nombre: "Escenario 2", detalle: "17 variables", texto: "Información intermedia" },
-  { id: 3, nombre: "Escenario 3", detalle: "24 variables", texto: "Información completa" },
+  { id: 3, nombre: "Escenario 3", detalle: "23 variables", texto: "Información completa" },
 ];
 
 // exactitud: validación cruzada anidada sobre los 126 casos (%).
@@ -19,17 +19,17 @@ export const ESCENARIOS = [
 export const VALIDACION = {
   1: { arbol: 64.1, bosque: 67.3, niveles: [{ desde: 0.7, aciertos: 88 }, { desde: 0, aciertos: 60 }] },
   2: { arbol: 70.1, bosque: 70.8, niveles: [{ desde: 0.7, aciertos: 94 }, { desde: 0.5, aciertos: 80 }, { desde: 0, aciertos: 42 }] },
-  3: { arbol: 87.0, bosque: 89.7, niveles: [{ desde: 0.5, aciertos: 94 }, { desde: 0, aciertos: 71 }] },
+  3: { arbol: 67.6, bosque: 75.6, niveles: [{ desde: 0.5, aciertos: 93 }, { desde: 0, aciertos: 59 }] },
 };
 // Prueba sobre los 26 casos reservados (20 %). Matriz: filas = grupo real, columnas = grupo que dio el modelo (G1, G2, G3).
 export const PRUEBA = {
   1: { arbol: { exactitud: 84.6, matriz: [[8, 1, 0], [2, 7, 0], [0, 1, 7]] }, bosque: { exactitud: 80.8, matriz: [[8, 1, 0], [2, 6, 1], [0, 1, 7]] } },
   2: { arbol: { exactitud: 69.2, matriz: [[8, 0, 1], [3, 3, 3], [1, 0, 7]] }, bosque: { exactitud: 73.1, matriz: [[7, 2, 0], [2, 5, 2], [1, 0, 7]] } },
-  3: { arbol: { exactitud: 92.3, matriz: [[8, 0, 1], [0, 9, 0], [1, 0, 7]] }, bosque: { exactitud: 100, matriz: [[9, 0, 0], [0, 9, 0], [0, 0, 8]] } },
+  3: { arbol: { exactitud: 69.2, matriz: [[8, 0, 1], [3, 3, 3], [1, 0, 7]] }, bosque: { exactitud: 73.1, matriz: [[7, 2, 0], [2, 5, 2], [0, 1, 7]] } },
 };
 
 // Columnas binarias que resultan de codificar las respuestas (One-Hot Encoding).
-export const COLUMNAS = { 1: 20, 2: 50, 3: 75 };
+export const COLUMNAS = { 1: 20, 2: 50, 3: 73 };
 
 // Configuración de los modelos operativos, igual a la de scripts/modelos/exportar_modelos.py.
 export const CONFIGURACION = [
@@ -41,7 +41,9 @@ export const CONFIGURACION = [
   ["Medida para elegir la división", { 1: ["Entropía", "Gini"], 2: ["Gini", "Gini"], 3: ["Entropía", "Gini"] }],
 ];
 
-export const SIN_SUELO = { arbol: 67.6, bosque: 75.6 };
+// Escenario 3 si se incluye la composición del suelo. Solo sirve de comparación: esa respuesta a veces se dedujo
+// de la técnica construida, así que los modelos de la página no la usan.
+export const CON_SUELO = { arbol: 87.0, bosque: 89.7 };
 
 export function nivelDeConfianza(escenario, probabilidad) {
   const { aciertos } = VALIDACION[escenario].niveles.find((n) => probabilidad >= n.desde);
@@ -77,7 +79,6 @@ export function respuestasDesdeInsumos(caso) {
   const uso = modulo(caso, "comunidad").uso_final_del_agua;
   const relieve = modulo(caso, "relieve");
   const fuentes = { Subterránea: "Subterránea u otra fuente", Otra: "Subterránea u otra fuente" };
-  const infiltra = { Si: "Sí", Sí: "Sí", No: "No" }[volumen.cap_infiltracion_zona_no_saturada];
   const r = {
     "¿Cuál es el tipo de acuífero?": { Libre: "Libre", "Semiconfinado - confinado": "Semiconfinado-confinado" }[hidraulico.Tipo_unidad],
     "¿Cuál es la fuente de agua?": fuentes[fuente.tipo_de_fuente] || fuente.tipo_de_fuente,
@@ -93,7 +94,6 @@ export function respuestasDesdeInsumos(caso) {
     "¿Cómo es la porosidad del acuífero?": empieza(hidraulico.porosidad || caracterizacion.porosidad, ["Muy alta", "Alta", "Regular", "Mala"]),
     "¿Conoce la capacidad de almacenamiento del acuífero?": siNo(volumen.conoce_capacidad_almacenamiento),
     "¿Conoce el volumen de agua a recargar?": siNo(volumen.conoce_volumen_recarga),
-    [PREGUNTA.suelo]: infiltra,
     [PREGUNTA.volumenMenor]: siNo(volumen.volumen_menor_capacidad),
     "¿Qué relieve domina en la zona de estudio?": relieve.relieve_dominante === "No evaluado" ? "" : relieve.relieve_dominante,
     "¿Cuál es el clima que domina en la zona de estudio?": { "Á": "Árido o semiárido", C: "Cálido", H: "Húmedo-semihúmedo", T: "Tropical" }[String(relieve.Clima ?? "")[0]],
@@ -113,6 +113,11 @@ export function avisosDeInsumos(caso) {
   }
   return avisos;
 }
+
+// Resultados de la Ruta B guardados en el caso. Descarta los calculados con el modelo anterior, que usaba la
+// composición del suelo.
+export const resultadosRutaB = (caso) =>
+  Object.values(caso?.phase2?.routeB || {}).filter((r) => !(PREGUNTA.suelo in (r.respuestas || {})));
 
 // Resultado de la Ruta A guardado en el caso, ordenado de mayor a menor.
 export function ordenRutaA(caso) {
