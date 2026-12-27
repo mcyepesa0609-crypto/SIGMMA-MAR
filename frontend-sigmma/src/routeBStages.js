@@ -4,7 +4,7 @@ export const ROUTE_B_STAGES = [
     title: "Etapa 1: Preparación de datos",
     highlights: [
       "Consolidación: 126 casos MAR documentados, 42 por grupo",
-      "Limpieza: imputación de valores faltantes",
+      "Limpieza: revisión de datos faltantes",
       "Codificación: One-Hot Encoding para variables categóricas",
     ],
     purpose: "Convertir los casos en un formato que los modelos puedan procesar",
@@ -43,7 +43,7 @@ export const ROUTE_B_STAGES = [
   },
   {
     title: "Etapa 5: Importancia de variables",
-    highlights: ["Variables que más influyen en la predicción de cada modelo"],
+    highlights: ["Variables que más influyen en la predicción", "Análisis de sensibilidad: qué pasa si cambia una respuesta"],
     purpose: "Identificar qué condiciones pesan más en la decisión",
     result: "Orden de importancia de las variables",
   },

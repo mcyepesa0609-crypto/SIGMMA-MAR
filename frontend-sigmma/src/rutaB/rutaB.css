@@ -337,3 +337,384 @@
   margin: 6px 0;
   overflow-wrap: anywhere;
 }
+
+/* Etapas de la Ruta B */
+.rb-ruta {
+  line-height: 1.6;
+}
+
+.rb-pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.rb-pasos button {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border: 1px solid var(--rb-borde);
+  background: var(--rb-fondo);
+  color: var(--text-main);
+  text-align: left;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.rb-pasos button:disabled {
+  background: #f4f7f9;
+  border-color: var(--linea);
+  color: #6b7f8c;
+  cursor: not-allowed;
+}
+
+.rb-etapa-1 { --rb-fondo: #e4f6fd; --rb-borde: #9edcf5; }
+.rb-etapa-2 { --rb-fondo: #e0f5ee; --rb-borde: #96dcc4; }
+.rb-etapa-3 { --rb-fondo: #fef6dd; --rb-borde: #f6d778; }
+.rb-etapa-4 { --rb-fondo: #fdeeee; --rb-borde: #f3b1b1; }
+.rb-etapa-5 { --rb-fondo: #eff0fe; --rb-borde: #bfc5fb; }
+.rb-etapa-6 { --rb-fondo: #e6effe; --rb-borde: #a9c8fb; }
+
+.rb-etapa {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--linea);
+  scroll-margin-top: 16px;
+  color: var(--text-main);
+}
+
+.rb-etapa-insignia {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--rb-borde);
+  border-radius: 12px;
+  background: var(--rb-fondo);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.rb-etapa h3 {
+  margin: 12px 0 6px;
+  font-size: 1.3rem;
+  color: #0b3c5d;
+}
+
+.rb-etapa h4 {
+  margin: 26px 0 8px;
+  font-size: 1.1rem;
+  color: #0b3c5d;
+}
+
+.rb-etapa h5 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.rb-etapa p,
+.rb-limites li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.rb-tabla-titulo {
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+.rb-criterio {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #eef6fa;
+}
+
+.rb-criterio .rb-preguntas {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.rb-pregunta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.rb-preguntas .rb-pregunta label {
+  display: block;
+  font-weight: 600;
+}
+
+.rb-pregunta-cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.rb-pregunta select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #b9cbd7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text-main);
+  font: inherit;
+}
+
+.rb-pregunta summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #12729a;
+}
+
+.rb-pregunta details p {
+  margin: 8px 0;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.rb-pregunta .rb-tabla table {
+  font-size: 0.86rem;
+}
+
+.rb-pregunta .rb-tabla th,
+.rb-pregunta .rb-tabla td {
+  padding: 6px;
+}
+
+.rb-estado {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rb-estado.es-completo { background: #dcf3e4; color: #14532d; }
+.rb-estado.es-sin { background: #fdf0cf; color: #6b4a06; }
+.rb-estado.es-falta { background: #fde2e2; color: #8a1c1c; }
+
+.rb-estados {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+
+.rb-modelos,
+.rb-matrices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px 24px;
+}
+
+.rb-modelos > div {
+  padding: 14px 16px;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+
+.rb-modelos p {
+  margin: 6px 0 0;
+}
+
+.rb-matriz td.es-acierto {
+  background: #d3e9f3;
+  font-weight: 700;
+}
+
+.rb-matriz td.es-error {
+  background: #fdf0cf;
+}
+
+.rb-fila-actual td {
+  background: #e3f2f9;
+}
+
+.rb-camino {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rb-camino li {
+  display: flex;
+  flex-direction: column;
+  margin-left: 8px;
+  padding: 0 0 18px 20px;
+  border-left: 2px solid #8fb0c2;
+  position: relative;
+}
+
+.rb-camino li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #12729a;
+}
+
+.rb-camino li.es-final {
+  border-left-color: transparent;
+}
+
+.rb-importancia .rb-barra {
+  grid-template-columns: minmax(150px, 420px) 1fr 66px;
+}
+
+.rb-importancia .rb-barra-pista span {
+  background: #12729a;
+}
+
+.rb-tecnicas {
+  display: grid;
+  gap: 12px;
+}
+
+.rb-tecnicas > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.rb-tecnicas img {
+  flex: none;
+  width: 110px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.rb-tecnicas p {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+}
+
+/* Fase 3 */
+.rb-ejecutada {
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: #0b3c5d;
+  color: #ffffff;
+}
+
+.rb-ejecutada-rotulo {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rb-ejecutada-titulo {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.rb-ejecutada ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rb-ejecutada > ul button {
+  width: 100%;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0;
+  background: transparent;
+  color: #c5d8e4;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rb-ejecutada > ul button[aria-pressed="true"] {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.rb-ejecutada-escenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rb-ejecutada-escenarios button {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: #ffffff;
+}
+
+.rb-ejecutada-escenarios button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0b3c5d;
+}
+
+.rb-fichas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.rb-fichas button {
+  padding: 12px 16px;
+  border: none;
+  background: #0b3c5d;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.rb-fichas button:disabled {
+  background: #dfe7ec;
+  color: #536873;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .rb-importancia .rb-barra {
+    grid-template-columns: 1fr 66px;
+  }
+
+  .rb-tecnicas > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rb-ejecutada {
+    padding: 18px 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rb-tabla table {
+    font-size: 0.84rem;
+  }
+
+  .rb-tabla th,
+  .rb-tabla td {
+    padding: 7px 6px;
+  }
+}

@@ -21,6 +21,26 @@ export const VALIDACION = {
   2: { arbol: 70.1, bosque: 70.8, niveles: [{ desde: 0.7, aciertos: 94 }, { desde: 0.5, aciertos: 80 }, { desde: 0, aciertos: 42 }] },
   3: { arbol: 87.0, bosque: 89.7, niveles: [{ desde: 0.5, aciertos: 94 }, { desde: 0, aciertos: 71 }] },
 };
+// Prueba sobre los 26 casos reservados (20 %). Matriz: filas = grupo real, columnas = grupo que dio el modelo (G1, G2, G3).
+export const PRUEBA = {
+  1: { arbol: { exactitud: 84.6, matriz: [[8, 1, 0], [2, 7, 0], [0, 1, 7]] }, bosque: { exactitud: 80.8, matriz: [[8, 1, 0], [2, 6, 1], [0, 1, 7]] } },
+  2: { arbol: { exactitud: 69.2, matriz: [[8, 0, 1], [3, 3, 3], [1, 0, 7]] }, bosque: { exactitud: 73.1, matriz: [[7, 2, 0], [2, 5, 2], [1, 0, 7]] } },
+  3: { arbol: { exactitud: 92.3, matriz: [[8, 0, 1], [0, 9, 0], [1, 0, 7]] }, bosque: { exactitud: 100, matriz: [[9, 0, 0], [0, 9, 0], [0, 0, 8]] } },
+};
+
+// Columnas binarias que resultan de codificar las respuestas (One-Hot Encoding).
+export const COLUMNAS = { 1: 20, 2: 50, 3: 75 };
+
+// Configuración de los modelos operativos, igual a la de scripts/modelos/exportar_modelos.py.
+export const CONFIGURACION = [
+  ["Número de árboles", { 1: ["1", "1000"], 2: ["1", "500"], 3: ["1", "200"] }],
+  ["Profundidad máxima", { 1: ["8", "Sin límite"], 2: ["3", "4"], 3: ["5", "6"] }],
+  ["Mínimo de casos para dividir una rama", { 1: ["10", "5"], 2: ["20", "20"], 3: ["20", "10"] }],
+  ["Mínimo de casos en una hoja", { 1: ["1", "2"], 2: ["12", "10"], 3: ["5", "10"] }],
+  ["Variables que compara en cada división", { 1: ["50 %", "log₂"], 2: ["70 %", "Raíz cuadrada"], 3: ["Todas", "log₂"] }],
+  ["Medida para elegir la división", { 1: ["Entropía", "Gini"], 2: ["Gini", "Gini"], 3: ["Entropía", "Gini"] }],
+];
+
 export const SIN_SUELO = { arbol: 67.6, bosque: 75.6 };
 
 export function nivelDeConfianza(escenario, probabilidad) {
@@ -103,7 +123,24 @@ export function ordenRutaA(caso) {
   return orden.sort((a, b) => b.puntaje - a.puntaje);
 }
 
-export const porcentaje = (v) => `${(v * 100).toFixed(1).replace(".", ",")} %`;
+export const SIN_DATO = "Desconocido";
+
+export function completitud(respuestas) {
+  const valores = Object.values(respuestas);
+  const conocidas = valores.filter((v) => v && v !== SIN_DATO).length;
+  return { conocidas, total: valores.length, indice: valores.length ? conocidas / valores.length : 0 };
+}
+
+// Qué tan estable es el resultado cuando cambia una sola respuesta.
+export function textoSensibilidad(cambios, grupo) {
+  const n = cambios.filter((c) => c.cambia).length;
+  if (!n) return `Ningún cambio de una sola respuesta modifica el resultado: ${grupo} sigue en primer lugar en todas las pruebas.`;
+  return n === 1
+    ? `El grupo recomendado cambia si se modifica una de las respuestas. Conviene verificar bien ese dato.`
+    : `El grupo recomendado cambia al modificar cualquiera de ${n} respuestas. Conviene verificar bien esos datos.`;
+}
+
+export const porcentaje = (v) => `${(v * 100).toFixed(1).replace(".", ",")}\u00a0%`;
 export const decimal = (v, n = 1) => Number(v).toFixed(n).replace(".", ",");
 
 // El porcentaje del árbol es la proporción de casos de su rama, no una medida de acierto.

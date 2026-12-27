@@ -88,13 +88,21 @@ def main():
         for i in range(len(nuevo)):
             nuevo.iloc[i, azar.integers(len(preguntas))] = "Respuesta nueva"
         perfiles = pd.concat([X, extra, nuevo], ignore_index=True)
-        esperado = {}
+        # Casos de cada grupo con cada respuesta: datos["frecuencias"][pregunta][categoría] = [G1, G2, G3]
+        datos["frecuencias"] = [[[int(((X[c] == v) & (y == g)).sum()) for g in GRUPOS] for v in cs]
+                                for c, cs in zip(preguntas, categorias)]
+        datos["importancia"], esperado = {}, {}
         for nombre, (clf, copias, claves) in modelos.items():
             Xp = ponderar(X, copias, claves)
             ohe = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
             clf.fit(ohe.fit_transform(Xp), y)
             rasgos = [(preguntas.index(col.split("__w")[0]), categorias[preguntas.index(col.split("__w")[0])].index(cat))
                       for col, cats in zip(Xp.columns, ohe.categories_) for cat in cats]
+            # Importancia de cada pregunta: suma de la que tienen sus categorías y sus copias (total 1)
+            pesos = [0.0] * len(preguntas)
+            for (q, _), v in zip(rasgos, clf.feature_importances_):
+                pesos[q] += float(v)
+            datos["importancia"][nombre] = [round(v, 4) for v in pesos]
             orden = [list(clf.classes_).index(g) for g in GRUPOS]
             arboles = clf.estimators_ if nombre == "bosque" else [clf]
             datos["modelos"][nombre] = [exportar_arbol(a.tree_, rasgos, orden) for a in arboles]

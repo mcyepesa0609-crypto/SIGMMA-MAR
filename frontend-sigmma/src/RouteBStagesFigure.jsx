@@ -15,7 +15,6 @@ const getStagePalette = (idx) => ROUTE_B_STAGE_PALETTE[idx % ROUTE_B_STAGE_PALET
 export function RouteBStagesFigure() {
   return (
     <div style={{ marginTop: 12 }}>
-      <div style={{ fontWeight: 600, fontSize: 18 }}>Figura 7: Etapas del proceso automatizado</div>
       <div
         style={{
           marginTop: 10,

@@ -2,7 +2,9 @@ import React, { useMemo, useCallback, useState, useEffect } from "react";
 import { CATALOG, computeRouteAScores, validateMinimumScenario, MIN_REQUIRED } from "./catalog/catalog.js";
 import { useCasesStore } from "./store/useCasesStore.js";
 import { TECH_GROUPS } from "./marTechniques.js";
-import { ComparacionRutas, ResultadoRutaB } from "./rutaB/ResultadoRutaB.jsx";
+import { ordenRutaA } from "./rutaB/datos.js";
+import { exportarFicha } from "./rutaB/fichaRutaB.js";
+import { ComparacionRutas, PanelResultadosB } from "./rutaB/ResultadoRutaB.jsx";
 import "./rutaB/rutaB.css";
 import { cuentaEnPromedio, requisitosIncumplidos, textoSinDatos } from "./wlc.js";
 
@@ -216,6 +218,7 @@ const BASE_CARD_STYLE = {
 
 export default function Resultados({ ready = false }) {
   const { activeCase } = useCasesStore();
+  const rutaACalculada = Boolean(ordenRutaA(activeCase));
   const resultadosRutaB = Object.values(activeCase?.phase2?.routeB || {});
   const mapUploads = activeCase?.mapUploads || {};
   const mapMeta = activeCase?.mapMeta || {};
@@ -1074,7 +1077,8 @@ export default function Resultados({ ready = false }) {
     mapMeta,
   ]);
 
-  const handleExport = useCallback(async () => {
+  // Con `completar`, la función recibe el documento con la ficha de la Ruta A y se encarga de terminarlo y guardarlo
+  const handleExport = useCallback(async (completar) => {
     const { jsPDF } = await import("jspdf");
     const doc = new jsPDF({
       orientation: "portrait",
@@ -1882,6 +1886,10 @@ export default function Resultados({ ready = false }) {
 
     drawAHPMatrix(doc, activeCase?.phase2?.ahpResults);
 
+    if (typeof completar === "function") {
+      await completar(doc);
+      return;
+    }
     doc.save(`Ficha-MAR-${caseInfo[1]?.value || "caso"}.pdf`);
   }, [
     activeRouteItem,
@@ -1910,6 +1918,7 @@ export default function Resultados({ ready = false }) {
   return (
     <section
       style={{
+        boxSizing: "border-box",
         width: "100%",
         padding: 26,
         background: "#eef2f7",
@@ -2606,19 +2615,13 @@ export default function Resultados({ ready = false }) {
           )}
         </div>
       </div>
-      <div className="rb-panel">
-        <h3>Ruta B</h3>
-        {resultadosRutaB.length ? (
-          <>
-            {resultadosRutaB.map((r) => (
-              <ResultadoRutaB key={r.escenario} resultado={r} />
-            ))}
-            <ComparacionRutas caso={activeCase} />
-          </>
-        ) : (
-          <p>Este caso todavía no se ha calculado con la Ruta B. Hazlo en Metodología, Fase 2, Ruta B.</p>
-        )}
-      </div>
+      <PanelResultadosB caso={activeCase} icono={getTechniqueIcon} />
+      {resultadosRutaB.length ? (
+        <div className="rb-panel">
+          <h3>Comparación de las dos rutas</h3>
+          <ComparacionRutas caso={activeCase} />
+        </div>
+      ) : null}
       <div
         style={{
           ...BASE_CARD_STYLE,
@@ -2637,28 +2640,27 @@ export default function Resultados({ ready = false }) {
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
             <div style={{ flex: "1 1 320px" }}>
               <p style={{ fontSize: 17, color: "#475569", lineHeight: 1.8, margin: 0 }}>{description}</p>
-              <div style={{ fontSize: 14, color: "#64748b", marginTop: 10 }}>
-              </div>
             </div>
+          </div>
+          <div style={{ marginTop: 14, fontWeight: 700, color: "#0f172a" }}>Exportar ficha técnica (PDF)</div>
+          <div className="rb-fichas">
+            <button type="button" disabled={!rutaACalculada} onClick={() => void handleExport()}>Ruta A</button>
+            <button type="button" disabled={!resultadosRutaB.length} onClick={() => void exportarFicha(activeCase, "rutaB")}>Ruta B</button>
             <button
               type="button"
-              onClick={() => {
-                void handleExport();
-              }}
-              style={{
-                padding: "12px 20px",
-                borderRadius: 14,
-                border: "none",
-                background: "#0b3c5d",
-                color: "#ffffff",
-                fontWeight: 700,
-                fontSize: 14,
-                cursor: "pointer",
-              }}
+              disabled={!rutaACalculada || !resultadosRutaB.length}
+              onClick={() => void handleExport((doc) => exportarFicha(activeCase, "ambas", doc))}
             >
-              Exportar ficha
+              Ambas rutas
             </button>
           </div>
+          {!rutaACalculada || !resultadosRutaB.length ? (
+            <div style={{ fontSize: 14, color: "#475569" }}>
+              {!rutaACalculada && !resultadosRutaB.length
+                ? "Calcula al menos una ruta en la Fase 2 para exportar su ficha."
+                : `Para exportar también la Ruta ${rutaACalculada ? "B" : "A"} o las dos juntas, calcúlala en la Fase 2.`}
+            </div>
+          ) : null}
         </div>
         <div
           style={{

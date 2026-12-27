@@ -122,8 +122,8 @@ function Literatura() {
     <div className="rb-panel">
       <h3>Casos documentados en la literatura</h3>
       <p>
-        {base.casos.length} casos reunidos en la revisión bibliográfica de la tesis. Son los mismos con los que aprendió la Ruta B. Más abajo están las
-        referencias de donde salieron, por técnica.
+        {base.casos.length} casos reunidos en la revisión bibliográfica de la tesis. Son los mismos con los que aprendió la Ruta B. Las fuentes
+        bibliográficas consultadas se presentan en el apartado Referencias de los casos, organizadas por grupo y técnica de recarga.
       </p>
       <div className="ca-filtros">
         <label>
@@ -196,7 +196,7 @@ function Referencias() {
       <h3>Referencias de los casos</h3>
       <p>
         La revisión de la tesis (Tabla 2) reunió {total} casos exitosos de MAR. De ellos se tomaron 42 por grupo, 126 en total, para la Ruta B.
-        Estas son las referencias de los {total} casos, organizadas por grupo y técnica. Aún no se indica cuál corresponde a cada número de caso.
+        Estas son las referencias de los {total} casos, organizadas por grupo y técnica.
       </p>
       {GRUPOS.map((g) => (
         <React.Fragment key={g.id}>

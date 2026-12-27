@@ -9208,13 +9208,22 @@ const renderScoreControl = (item) => {
             <div style={{ fontSize: 16 }}>
               <strong>C</strong>: criterios de evaluación (C1-C5), descritos en la Introducción.
             </div>
+            <div style={{ fontSize: 16 }}>
+              <strong>Árbol de decisión (AD)</strong>: modelo que clasifica un caso con una serie de preguntas de sí o no.
+            </div>
+            <div style={{ fontSize: 16 }}>
+              <strong>Bosque aleatorio (BA)</strong>: conjunto de árboles de decisión cuyos resultados se promedian.
+            </div>
+            <div style={{ fontSize: 16 }}>
+              <strong>Exactitud</strong>: porcentaje de casos que el modelo clasifica en el grupo correcto.
+            </div>
           </div>
         </div>
         <div style={{ marginTop: 12 }}>
-          <div style={{ fontWeight: 800, fontSize: 20 }}>Ruta B: Modelo automatizado (árboles / Bosque aleatorio)</div>
+          <div style={{ fontWeight: 800, fontSize: 20 }}>Ruta B: Modelo Automatizado</div>
           <p style={{ opacity: 0.9 }}>
             Esta ruta aprende de 126 casos MAR documentados para reconocer qué grupo de técnicas corresponde a las condiciones de un sitio.
-            El proceso se desarrolla en dos dimensiones: (1) <strong>Estructura de aprendizaje automático:</strong> organiza el flujo desde la preparación de los datos hasta la predicción final y (2) <strong>Flujo operativo:</strong> avanza desde el entrenamiento con casos históricos hasta la validación de los modelos, según el esquema de la Figura 7.
+            El proceso se desarrolla en dos dimensiones: (1) <strong>Estructura de aprendizaje automático:</strong> organiza el flujo desde la preparación de los datos hasta la predicción final y (2) <strong>Flujo operativo:</strong> avanza a través de seis etapas consecutivas (Figura 7), desde los casos históricos hasta la comparación con la Ruta A.
           </p>
         </div>
         <RouteBStagesFigure />
@@ -9224,7 +9233,15 @@ const renderScoreControl = (item) => {
 
         <div style={{ marginTop: 12 }}>
           <div ref={routeBRef}>
-            {activeRoute === "B" ? <RutaBPanel /> : null}
+            {activeRoute === "B" ? (
+              <RutaBPanel
+                key={activeCaseId}
+                escenarioInicial={scenarioId || 1}
+                onResultados={goToPhase3}
+                resultadosDisponibles={resultsUnlocked}
+                icono={getTechniqueIcon}
+              />
+            ) : null}
           </div>
         </div>
       </div>
