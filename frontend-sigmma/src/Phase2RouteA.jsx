@@ -6,7 +6,7 @@ import { TECH_GROUPS } from "./marTechniques";
 import { useCasesStore } from "./store/useCasesStore.js";
 import { SCENARIO_INFO } from "./phase2Scenarios.js";
 import RutaBPanel from "./rutaB/RutaBPanel.jsx";
-import { repartirPesos, textoSinDatos } from "./wlc.js";
+import { cuentaEnPromedio, repartirPesos, requisitosIncumplidos, textoSinDatos } from "./wlc.js";
 
 // Mapeo: módulos del cat&aacute;logo -> m&oacute;dulos legacy de tu Fase 1
 const LEGACY_MODULE_MAP = {
@@ -1719,7 +1719,7 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
             : Number.isFinite(groupScore)
             ? Number(groupScore)
             : Number(v.scoreBase || 0);
-        const include = Number.isFinite(score) && score !== 0;
+        const include = cuentaEnPromedio(score, vInfo, gid, hasManual);
         scores.push({ value: score, include });
       }
       const { scores: finalScores, denom, sc } = summarizeGroupScores(scores);
@@ -1852,7 +1852,7 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
           : Number.isFinite(groupScore)
           ? Number(groupScore)
           : Number(v.scoreBase || 0);
-        const include = Number.isFinite(score) && score !== 0;
+        const include = cuentaEnPromedio(score, vInfo, gid, hasManual);
         scores.push({ value: score, include });
       }
       const { scores: finalScores, denom, sc } = summarizeGroupScores(scores);
@@ -1998,7 +1998,7 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
           : Number.isFinite(groupScore)
           ? Number(groupScore)
           : Number(v.scoreBase || 0);
-        const include = Number.isFinite(score) && score !== 0;
+        const include = cuentaEnPromedio(score, vInfo, gid, hasManual);
         scores.push({ value: score, include });
       }
       const { scores: finalScores, denom, sc } = summarizeGroupScores(scores);
@@ -2129,7 +2129,7 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
           : Number.isFinite(groupScore)
           ? Number(groupScore)
           : Number(v.scoreBase || 0);
-        const include = Number.isFinite(score) && score !== 0;
+        const include = cuentaEnPromedio(score, vInfo, gid, hasManual);
         scores.push({ value: score, include });
       }
       const { scores: finalScores, denom, sc } = summarizeGroupScores(scores);
@@ -6295,8 +6295,8 @@ const renderScoreControl = (item) => {
               }}
             >
               {c3GroupRows.map((row) => {
-                const nonZeroScores = row.scores.filter((v) => Number.isFinite(v) && v !== 0);
-                const denom = nonZeroScores.length;
+                const puntajes = row.scores.filter((v) => Number.isFinite(v));
+                const denom = puntajes.length;
                 return (
                   <div key={row.id} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                     <div style={{ fontWeight: 700, minWidth: 28 }}>{row.id}</div>
@@ -6311,7 +6311,7 @@ const renderScoreControl = (item) => {
                       <span>=</span>
                       <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", lineHeight: 1.1 }}>
                         <span style={{ padding: "0 6px", borderBottom: "1px solid #111" }}>
-                          {denom ? nonZeroScores.map(formatScoreCompact).join(" + ") : "-"}
+                          {denom ? puntajes.map(formatScoreCompact).join(" + ") : "-"}
                         </span>
                         <span style={{ padding: "0 6px" }}>{denom ? denom : "-"}</span>
                       </span>
@@ -8515,6 +8515,7 @@ const renderScoreControl = (item) => {
                     </table>
                   </div>
                 </div>
+                {requisitosIncumplidos(caseData) ? <p className="rb-aviso">{requisitosIncumplidos(caseData)}</p> : null}
                 {sinDatos.length ? (
                   <p className="rb-aviso">{textoSinDatos(sinDatos, (id) => labelById.get(id) || id)}</p>
                 ) : null}

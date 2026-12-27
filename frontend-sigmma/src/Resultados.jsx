@@ -4,7 +4,7 @@ import { useCasesStore } from "./store/useCasesStore.js";
 import { TECH_GROUPS } from "./marTechniques.js";
 import { ComparacionRutas, ResultadoRutaB } from "./rutaB/ResultadoRutaB.jsx";
 import "./rutaB/rutaB.css";
-import { textoSinDatos } from "./wlc.js";
+import { cuentaEnPromedio, requisitosIncumplidos, textoSinDatos } from "./wlc.js";
 
 const SCENARIO1_REQUIRED_IDS = ["V8", "V14", "V15", "V16", "V22", "V23"];
 const PHASE2_REQUIRED_IDS = [
@@ -1050,6 +1050,7 @@ export default function Resultados({ ready = false }) {
             </tbody>
           </table>
         </div>
+        {requisitosIncumplidos(activeCase) ? <p className="rb-aviso">{requisitosIncumplidos(activeCase)}</p> : null}
         {avisoSinDatos ? <p className="rb-aviso">{avisoSinDatos}</p> : null}
       </div>
     );
@@ -1287,7 +1288,7 @@ export default function Resultados({ ready = false }) {
             manual !== null ? manual : getEffectiveGroupScore(id, gid, fallback);
           const display = Number.isFinite(score) ? score : null;
           scoresByVar[id] = display;
-          const include = Number.isFinite(score) && score !== 0;
+          const include = !variable.isBlocked && cuentaEnPromedio(score, baseVariable, gid, manual !== null);
           if (include) {
             entries.push({ value: score, include });
           }

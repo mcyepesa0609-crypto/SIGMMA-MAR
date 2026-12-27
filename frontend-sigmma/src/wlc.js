@@ -30,3 +30,29 @@ export function textoSinDatos(sinDatos, nombre = (id) => id) {
     ? `Criterios sin evaluar por falta de información: ${nombres}. Representan el ${total} % del peso, que se repartió entre los demás criterios en proporción a sus pesos.`
     : `Criterio sin evaluar por falta de información: ${nombres}. Representa el ${total} % del peso, que se repartió entre los demás criterios en proporción a sus pesos.`;
 }
+
+// Variables con respuestas que la escala de la tesis (Tabla 6) califica con 0: "no favorable, limitante crítico".
+// Ese 0 cuenta en el promedio. "No evaluado", vacío o "no aplica" no cuentan, porque son falta de dato.
+const CON_CERO_REAL = new Set(["V9", "V14", "V15", "V16", "V19", "V21", "V24", "V36", "V37"]);
+
+export function esCeroReal(variable, grupo) {
+  if (!variable || !CON_CERO_REAL.has(variable.id)) return false;
+  if (variable.groupImpact?.[grupo] === 0 || /no aplica/i.test(variable.reason || "")) return false;
+  const valores = (variable.inputs || []).map((i) => String(i?.value ?? "").trim()).filter((v) => v && !/^no[_ ]reportado$/i.test(v));
+  if (!valores.length || valores.some((v) => /^no evaluad/i.test(v))) return false;
+  return variable.id !== "V9" || valores.some((v) => /^muy alta/i.test(v));
+}
+
+export const cuentaEnPromedio = (puntaje, variable, grupo, esManual = false) =>
+  Number.isFinite(puntaje) && (puntaje !== 0 || esManual || esCeroReal(variable, grupo));
+
+// Requisitos que el promedio puede ocultar y que se avisan aparte.
+export function requisitosIncumplidos(caso) {
+  const fuente = caso?.phase1?.modules?.fuente || caso?.fuente || {};
+  const avisos = [];
+  if (fuente.categoria_calidad_mar === "No apta") avisos.push("La calidad del agua de la fuente está registrada como «No apta».");
+  if (fuente.cumple_norma_para_uso === "No") avisos.push("La fuente no cumple la norma para el uso previsto.");
+  return avisos.length
+    ? `Requisito incumplido. ${avisos.join(" ")} Resuélvelo antes de avanzar, aunque la idoneidad sea alta: el promedio con otras variables puede ocultarlo.`
+    : "";
+}
