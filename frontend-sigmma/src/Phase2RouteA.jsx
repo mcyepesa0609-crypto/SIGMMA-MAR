@@ -298,32 +298,32 @@ const STAGE3_STATUS_STYLES = Object.freeze({
 });
 
 const TECH_ICON_BY_ID = {
-  "1.1": "/images/Presas_de_recarga.png",
-  "1.2": "/images/Presas_subterraneas.png",
-  "1.3": "/images/Presas_de_arena.png",
-  "1.4": "/images/Filtracion_de_ribera.png",
-  "2.1": "/images/ASR.png",
-  "2.2": "/images/ASTR.png",
-  "2.3": "/images/Pozos_secos.png",
-  "3.1": "/images/Estanque_infiltracion.png",
-  "3.2": "/images/SAT.png",
-  "3.3": "/images/Galerias_infiltracion.png",
-  "3.4": "/images/Inundaciones_controladas.png",
-  "3.5": "/images/Exceso_de_irrigacion.png",
-  "3.6": "/images/Dunas_de_infiltracion.png",
-  "3.7": "/images/Lluvia.png",
+  "1.1": "./images/Presas_de_recarga.png",
+  "1.2": "./images/Presas_subterraneas.png",
+  "1.3": "./images/Presas_de_arena.png",
+  "1.4": "./images/Filtracion_de_ribera.png",
+  "2.1": "./images/ASR.png",
+  "2.2": "./images/ASTR.png",
+  "2.3": "./images/Pozos_secos.png",
+  "3.1": "./images/Estanque_infiltracion.png",
+  "3.2": "./images/SAT.png",
+  "3.3": "./images/Galerias_infiltracion.png",
+  "3.4": "./images/Inundaciones_controladas.png",
+  "3.5": "./images/Exceso_de_irrigacion.png",
+  "3.6": "./images/Dunas_de_infiltracion.png",
+  "3.7": "./images/Lluvia.png",
 };
 
 const TECH_ICON_BY_NAME = {
-  [normalizeToken("Estanques y cuencas de infiltracion")]: "/images/Estanque_infiltracion.png",
-  [normalizeToken("Tratamiento suelo - acuifero")]: "/images/SAT.png",
-  [normalizeToken("Tratamiento suelo-acuifero")]: "/images/SAT.png",
-  [normalizeToken("Tratamiento suelo-acuifero (SAT)")]: "/images/SAT.png",
-  [normalizeToken("Galerias de infiltracion")]: "/images/Galerias_infiltracion.png",
-  [normalizeToken("Inundaciones controladas")]: "/images/Inundaciones_controladas.png",
-  [normalizeToken("Exceso de riego")]: "/images/Exceso_de_irrigacion.png",
-  [normalizeToken("Filtracion de dunas")]: "/images/Dunas_de_infiltracion.png",
-  [normalizeToken("Captacion de agua lluvia")]: "/images/Lluvia.png",
+  [normalizeToken("Estanques y cuencas de infiltracion")]: "./images/Estanque_infiltracion.png",
+  [normalizeToken("Tratamiento suelo - acuifero")]: "./images/SAT.png",
+  [normalizeToken("Tratamiento suelo-acuifero")]: "./images/SAT.png",
+  [normalizeToken("Tratamiento suelo-acuifero (SAT)")]: "./images/SAT.png",
+  [normalizeToken("Galerias de infiltracion")]: "./images/Galerias_infiltracion.png",
+  [normalizeToken("Inundaciones controladas")]: "./images/Inundaciones_controladas.png",
+  [normalizeToken("Exceso de riego")]: "./images/Exceso_de_irrigacion.png",
+  [normalizeToken("Filtracion de dunas")]: "./images/Dunas_de_infiltracion.png",
+  [normalizeToken("Captacion de agua lluvia")]: "./images/Lluvia.png",
 };
 
 function getTechniqueIcon(tech) {
@@ -3125,7 +3125,7 @@ const renderScoreControl = (item) => {
                 border: "none",
                 background: "none",
                 padding: 0,
-                color: "#1d4ed8",
+                color: "#0b3c5d",
                 textDecoration: "underline",
                 cursor: "pointer",
                 fontSize: 13,
@@ -3263,7 +3263,7 @@ const renderScoreControl = (item) => {
           <div
             key={s.id}
             style={{
-              border: isSelected ? "2px solid #2563eb" : "1px solid rgba(0,0,0,.12)",
+              border: isSelected ? "2px solid #12729a" : "1px solid rgba(0,0,0,.12)",
               borderRadius: 14,
               padding: 14,
               background: isSelected ? "#eef5ff" : "#fff",
@@ -3291,8 +3291,8 @@ const renderScoreControl = (item) => {
               style={{
                 borderRadius: 12,
                 padding: "8px 14px",
-                border: "1.5px solid #1d4ed8",
-                background: isSelected ? "#1d4ed8" : "#fff",
+                border: "1.5px solid #0b3c5d",
+                background: isSelected ? "#0b3c5d" : "#fff",
                 color: isSelected ? "#fff" : "#111827",
                 fontWeight: 700,
               }}
@@ -3342,7 +3342,7 @@ const renderScoreControl = (item) => {
                 padding: "10px 16px",
                 borderRadius: 999,
                 border: "1px solid rgba(0,0,0,.18)",
-                background: isActive ? "#2563eb" : "#fff",
+                background: isActive ? "#12729a" : "#fff",
                 color: isActive ? "#fff" : "#111827",
                 fontWeight: 700,
                 cursor: "pointer",
@@ -3365,9 +3365,9 @@ const renderScoreControl = (item) => {
           </p>
           <div style={{ marginTop: 8, padding: 12, borderRadius: 12, background: "#f8fafc", border: "1px solid rgba(0,0,0,.08)" }}>
             <div style={{ fontWeight: 700, marginBottom: 4, fontSize: 20 }}>Glosario</div>
-            <div style={{ fontSize: 16 }}><strong>Grupo (G1)</strong>: Infiltración superficial.</div>
+            <div style={{ fontSize: 16 }}><strong>Grupo (G1)</strong>: Intervención de corrientes superficiales.</div>
             <div style={{ fontSize: 16 }}><strong>Grupo (G2)</strong>: Recarga mediante pozos y perforaciones.</div>
-            <div style={{ fontSize: 16 }}><strong>Grupo (G3)</strong>: Intervención del cauce.</div>
+            <div style={{ fontSize: 16 }}><strong>Grupo (G3)</strong>: Infiltración superficial.</div>
             <div style={{ fontSize: 16 }}><strong>V</strong>: variables/preguntas del esquema conceptual (V1-V35), descritos en la Introducción.</div>
             <div style={{ fontSize: 16 }}><strong>C</strong>: criterios de evaluación (C1-C5), descritos en la Introducción.</div>
           </div>
@@ -3376,7 +3376,7 @@ const renderScoreControl = (item) => {
         <div style={{ marginTop: 8 }}>
           <div style={{ fontWeight: 800, fontSize: 20 }}>Ruta A: Proceso Jerárquico Analítico</div>
           <p style={{ marginTop: 6, opacity: 0.92 }}>
-            Esta ruta constituye el marco metodológico para transformar la evidencia técnica de un caso en criterios comparables que determinen la idoneidad de los grupos de Recarga Gestionada. El proceso se desarrolla en dos dimensiones integradas: (1) <strong>Estructura Jerárquica:</strong> Organiza la toma de decisiones en tres niveles descendentes que son criterios generales (C1-C6), variables específicas (V1-V35) e integración por grupos (G1, G2 Y G3). y (2) <strong>Flujo Operativo:</strong> Avanza a trav&eacute;s de tres etapas consecutivas (Figura 6), desde la consolidaci&oacute;n de insumos hasta el an&aacute;lisis de robustez.
+            Esta ruta constituye el marco metodológico para transformar la evidencia técnica de un caso en criterios comparables que determinen la idoneidad de los grupos de Recarga Gestionada. El proceso se desarrolla en dos dimensiones integradas: (1) <strong>Estructura Jerárquica:</strong> Organiza la toma de decisiones en tres niveles descendentes que son criterios generales (C1-C5), variables específicas (V1-V35) e integración por grupos (G1, G2 Y G3). y (2) <strong>Flujo Operativo:</strong> Avanza a trav&eacute;s de tres etapas consecutivas (Figura 6), desde la consolidaci&oacute;n de insumos hasta el an&aacute;lisis de robustez.
           </p>
           <div style={{ textAlign: "center" }}>
             <div style={{ marginTop: 8, display: "grid", justifyItems: "center", gap: 8 }}>
@@ -3603,7 +3603,7 @@ const renderScoreControl = (item) => {
           </div>
         </div>
 
-        <div style={{ marginTop: 16, background: "#dbeafe", borderRadius: 16, padding: 12, border: "1px solid #bfdbfe" }}>
+        <div style={{ marginTop: 16, background: "#e3f2f9", borderRadius: 16, padding: 12, border: "1px solid #c5dfec" }}>
           <div style={{ fontWeight: 800, marginBottom: 8 }}>Preguntas con opciones múltiples</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
             {multiVars.map((item) => renderScoreControl(item))}
@@ -3630,7 +3630,7 @@ const renderScoreControl = (item) => {
                 padding: "8px 14px",
                 borderRadius: 10,
                 border: "1px solid rgba(0,0,0,.2)",
-                background: "#1d4ed8",
+                background: "#0b3c5d",
                 color: "#fff",
                 fontWeight: 700,
               }}
@@ -3893,7 +3893,7 @@ const renderScoreControl = (item) => {
               style={{
                 border: "none",
                 background: "none",
-                color: "#2563eb",
+                color: "#12729a",
                 fontWeight: 700,
                 cursor: "pointer",
                 display: "inline-flex",
@@ -3926,7 +3926,7 @@ const renderScoreControl = (item) => {
                 style={{
                   background: "#ffffff",
                   borderRadius: 16,
-                  border: "1px solid rgba(37, 99, 235, 0.35)",
+                  border: "1px solid rgba(21, 129, 173, 0.35)",
                   boxShadow: "0 20px 60px rgba(0,0,0,0.25)",
                   maxWidth: 760,
                   width: "100%",
@@ -3936,15 +3936,15 @@ const renderScoreControl = (item) => {
                 }}
               >
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-                  <div style={{ fontWeight: 800, fontSize: 20, color: "#1e3a8a" }}>Ayuda sobre las Cards</div>
+                  <div style={{ fontWeight: 800, fontSize: 20, color: "#0b3c5d" }}>Ayuda sobre las Cards</div>
                   <button
                     type="button"
                     onClick={() => setCardsHelpOpen(false)}
                     style={{
                       borderRadius: 10,
-                      border: "1px solid rgba(37, 99, 235, 0.35)",
-                      background: "#eff6ff",
-                      color: "#1d4ed8",
+                      border: "1px solid rgba(21, 129, 173, 0.35)",
+                      background: "#eef7fb",
+                      color: "#0b3c5d",
                       fontWeight: 700,
                       padding: "6px 10px",
                       cursor: "pointer",
@@ -4149,7 +4149,7 @@ const renderScoreControl = (item) => {
                     marginTop: 12,
                     padding: 12,
                     borderRadius: 12,
-                    background: "#eef2ff",
+                    background: "#eef7fb",
                     border: "1px solid rgba(59,130,246,0.4)",
                   }}
                 >
@@ -7998,7 +7998,7 @@ const renderScoreControl = (item) => {
           </div>
           {(() => {
             const axisColors = {
-              C1: "#dbeafe",
+              C1: "#e3f2f9",
               C2: "#dcfce7",
               C3: "#ffedd5",
               C4: "#ede9fe",
@@ -8352,7 +8352,7 @@ const renderScoreControl = (item) => {
                               style={{
                                 width: 28,
                                 height: `${heightPx}px`,
-                                background: "#3b82f6",
+                                background: "#1581ad",
                                 borderRadius: 4,
                                 boxShadow: "0 1px 0 rgba(0,0,0,0.2)",
                               }}
@@ -8518,7 +8518,7 @@ const renderScoreControl = (item) => {
                             </tr>
                           );
                         })}
-                        <tr style={{ background: "#eef2ff" }}>
+                        <tr style={{ background: "#eef7fb" }}>
                           <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)", fontWeight: 800 }}>Total idoneidad</td>
                           <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>-</td>
                           <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>-</td>
@@ -8771,8 +8771,8 @@ const renderScoreControl = (item) => {
                     style={{
                       padding: "10px 16px",
                       borderRadius: 10,
-                      border: "1px solid rgba(37, 99, 235, 0.6)",
-                      background: "#2563eb",
+                      border: "1px solid rgba(21, 129, 173, 0.6)",
+                      background: "#12729a",
                       color: "#ffffff",
                       fontWeight: 700,
                       cursor: "pointer",
@@ -9276,9 +9276,9 @@ const renderScoreControl = (item) => {
                           style={{
                             padding: "6px 10px",
                             borderRadius: 8,
-                            border: "1px solid rgba(37,99,235,0.8)",
-                            background: invertHierarchyEnabled ? "#1d4ed8" : "#fff",
-                            color: invertHierarchyEnabled ? "#fff" : "#1d4ed8",
+                            border: "1px solid rgba(21, 129, 173,0.8)",
+                            background: invertHierarchyEnabled ? "#0b3c5d" : "#fff",
+                            color: invertHierarchyEnabled ? "#fff" : "#0b3c5d",
                             fontWeight: 700,
                             cursor: "pointer",
                           }}
@@ -9656,7 +9656,7 @@ const renderScoreControl = (item) => {
                       padding: "8px 14px",
                       borderRadius: 10,
                       border: "1px solid rgba(0,0,0,0.15)",
-                      background: "#0f172a",
+                      background: "#0b3c5d",
                       color: "#ffffff",
                       fontWeight: 700,
                       cursor: "pointer",
@@ -9908,7 +9908,7 @@ const renderScoreControl = (item) => {
                           padding: "8px 12px",
                           borderRadius: 10,
                           border: "none",
-                          background: "#2563eb",
+                          background: "#12729a",
                           color: "#fff",
                           fontWeight: 700,
                           cursor: "pointer",
@@ -9961,13 +9961,13 @@ const renderScoreControl = (item) => {
           >
             <div style={{ fontWeight: 700, marginBottom: 4, fontSize: 20 }}>Glosario</div>
             <div style={{ fontSize: 16 }}>
-              <strong>Grupo (G1)</strong>: Infiltración superficial.
+              <strong>Grupo (G1)</strong>: Intervención de corrientes superficiales.
             </div>
             <div style={{ fontSize: 16 }}>
               <strong>Grupo (G2)</strong>: Recarga mediante pozos y perforaciones.
             </div>
             <div style={{ fontSize: 16 }}>
-              <strong>Grupo (G3)</strong>: Intervención del cauce.
+              <strong>Grupo (G3)</strong>: Infiltración superficial.
             </div>
             <div style={{ fontSize: 16 }}>
               <strong>V</strong>: variables/preguntas del esquema conceptual (V1-V35), descritos en la Introducción.
@@ -9980,13 +9980,13 @@ const renderScoreControl = (item) => {
         <div style={{ marginTop: 12 }}>
           <div style={{ fontWeight: 800, fontSize: 20 }}>Ruta B: Modelo automatizado (árboles / Bosque aleatorio)</div>
           <p style={{ opacity: 0.9 }}>
-            Esta ruta constituye el marco metodológico para transformar la evidencia técnica de un caso en criterios comparables que determinen la idoneidad de los grupos de Recarga Gestionada.
-            El proceso se desarrolla en dos dimensiones integradas: (1) <strong>Estructura Jerárquica:</strong> organiza la toma de decisiones en seis niveles descendentes (criterios generales C1-C6, variables específicas V1-V35 e integración por grupos G1, G2 y G3) y (2) <strong>Flujo Operativo:</strong> avanza a través de tres etapas consecutivas, desde la consolidación de insumos hasta el análisis de robustez, siguiendo el esquema conceptual descrito en la Figura 7.
+            Esta ruta aprende de 126 casos MAR documentados para reconocer qué grupo de técnicas corresponde a las condiciones de un sitio.
+            El proceso se desarrolla en dos dimensiones: (1) <strong>Estructura de aprendizaje automático:</strong> organiza el flujo desde la preparación de los datos hasta la predicción final y (2) <strong>Flujo operativo:</strong> avanza desde el entrenamiento con casos históricos hasta la validación de los modelos, según el esquema de la Figura 7.
           </p>
         </div>
         <RouteBStagesFigure />
         <div style={{ marginTop: 6, fontSize: 14, textAlign: "center" }}>
-          Figura 7. Esquema conceptual de la ruta jerárquica (B). Fuente. Elaboración propia.
+          Figura 7. Esquema conceptual de la ruta automatizada (B). Fuente: elaboración propia.
         </div>
 
         <div style={{ marginTop: 12 }}>

@@ -15,30 +15,30 @@ import { validateMinimumScenario } from "./catalog/catalog.js";
 /* Grupos 1 y 2 por ID */
 const TECH_ICON_BY_ID = {
   // Grupo 1 – Intervención de corrientes superficiales
-  "1.1": "/images/Presas_de_recarga.png",
-  "1.2": "/images/Presas_subterraneas.png",
-  "1.3": "/images/Presas_de_arena.png",
-  "1.4": "/images/Filtracion_de_ribera.png",
+  "1.1": "./images/Presas_de_recarga.png",
+  "1.2": "./images/Presas_subterraneas.png",
+  "1.3": "./images/Presas_de_arena.png",
+  "1.4": "./images/Filtracion_de_ribera.png",
 
   // Grupo 2 – Pozos y perforaciones
-  "2.1": "/images/ASR.png",
-  "2.2": "/images/ASTR.png",
-  "2.3": "/images/Pozos_secos.png",
+  "2.1": "./images/ASR.png",
+  "2.2": "./images/ASTR.png",
+  "2.3": "./images/Pozos_secos.png",
 };
 
 /* Grupo 3 por NOMBRE de la técnica (normalizado) */
 const TECH_ICON_BY_NAME = {
-  [normalizeToken("Estanques y cuencas de infiltracion")]: "/images/Estanque_infiltracion.png",
-  [normalizeToken("Tratamiento suelo - acuifero")]: "/images/SAT.png",
-  [normalizeToken("Tratamiento suelo–acuífero")]: "/images/SAT.png",
-  [normalizeToken("Tratamiento sueloacuifero")]: "/images/SAT.png",
-  [normalizeToken("Tratamiento suelo-acuifero")]: "/images/SAT.png",
-  [normalizeToken("Tratamiento suelo-acuifero (SAT)")]: "/images/SAT.png",
-  [normalizeToken("Galerias de infiltracion")]: "/images/Galerias_infiltracion.png",
-  [normalizeToken("Inundaciones controladas")]: "/images/Inundaciones_controladas.png",
-  [normalizeToken("Exceso de riego")]: "/images/Exceso_de_irrigacion.png",
-  [normalizeToken("Filtracion de dunas")]: "/images/Dunas_de_infiltracion.png",
-  [normalizeToken("Captacion de agua lluvia")]: "/images/Lluvia.png",
+  [normalizeToken("Estanques y cuencas de infiltracion")]: "./images/Estanque_infiltracion.png",
+  [normalizeToken("Tratamiento suelo - acuifero")]: "./images/SAT.png",
+  [normalizeToken("Tratamiento suelo–acuífero")]: "./images/SAT.png",
+  [normalizeToken("Tratamiento sueloacuifero")]: "./images/SAT.png",
+  [normalizeToken("Tratamiento suelo-acuifero")]: "./images/SAT.png",
+  [normalizeToken("Tratamiento suelo-acuifero (SAT)")]: "./images/SAT.png",
+  [normalizeToken("Galerias de infiltracion")]: "./images/Galerias_infiltracion.png",
+  [normalizeToken("Inundaciones controladas")]: "./images/Inundaciones_controladas.png",
+  [normalizeToken("Exceso de riego")]: "./images/Exceso_de_irrigacion.png",
+  [normalizeToken("Filtracion de dunas")]: "./images/Dunas_de_infiltracion.png",
+  [normalizeToken("Captacion de agua lluvia")]: "./images/Lluvia.png",
 };
 
 function normalizeToken(value) {
@@ -284,27 +284,27 @@ const INSUMOS_MODULES = [
 /* ===================== MAPAS POR MÓDULO (SEGÚN TU LISTA) ===================== */
 const MAP_LAYERS_BY_MODULE = {
   geologico: [
-    { id: "mapa-geologico", label: "Geológico", preview: "/images/mapa_geologico.png" },
-    { id: "estructuras-lineamientos", label: "Estructuras / lineamientos", preview: "/images/mapa_estructuras_lineamientos.png" },
-    { id: "uso-suelo-cobertura", label: "Uso del suelo y cobertura", preview: "/images/mapa_uso_suelo_cobertura.png" },
+    { id: "mapa-geologico", label: "Geológico", preview: "./images/mapa_geologico.png" },
+    { id: "estructuras-lineamientos", label: "Estructuras / lineamientos", preview: "./images/mapa_estructuras_lineamientos.png" },
+    { id: "uso-suelo-cobertura", label: "Uso del suelo y cobertura", preview: "./images/mapa_uso_suelo_cobertura.png" },
   ],
   hidraulico: [
-    { id: "drenajes", label: "Drenajes", preview: "/images/mapa_drenajes.png" },
-    { id: "nivel-freatico", label: "Nivel freático", preview: "/images/mapa_nivel_freatico.png" },
+    { id: "drenajes", label: "Drenajes", preview: "./images/mapa_drenajes.png" },
+    { id: "nivel-freatico", label: "Nivel freático", preview: "./images/mapa_nivel_freatico.png" },
   ],
   hidrologico: [
-    { id: "recarga", label: "Recarga", preview: "/images/mapa_recarga.png" },
-    { id: "precipitacion", label: "Precipitación", preview: "/images/mapa_precipitacion.png" },
+    { id: "recarga", label: "Recarga", preview: "./images/mapa_recarga.png" },
+    { id: "precipitacion", label: "Precipitación", preview: "./images/mapa_precipitacion.png" },
   ],
   hidrogeoquimico: [],
   caracterizacion: [
-    { id: "unidades-hidrogeologicas", label: "Unidades hidrogeológicas", preview: "/images/mapa_unidades_hidrogeologicas.png" },
+    { id: "unidades-hidrogeologicas", label: "Unidades hidrogeológicas", preview: "./images/mapa_unidades_hidrogeologicas.png" },
   ],
   fuente: [],
   volumen: [],
   infraestructura: [],
   comunidad: [],
-  relieve: [{ id: "pendiente", label: "Pendiente", preview: "/images/mapa_pendiente.png" }],
+  relieve: [{ id: "pendiente", label: "Pendiente", preview: "./images/mapa_pendiente.png" }],
 };
 
 function getCustomLayersByModule(caseObj, moduleId) {
@@ -760,8 +760,8 @@ function Landing({ onEnter }) {
           </button>
         </div>
 
-        <img src="/images/hero-mountains.png" alt="Decoración SIGMMA-MAR" className="landing-graphic" />
-        <img src="/images/eafit-logo.png" alt="Universidad EAFIT" className="landing-logo" />
+        <img src="./images/hero-mountains.png" alt="Decoración SIGMMA-MAR" className="landing-graphic" />
+        <img src="./images/eafit-logo.png" alt="Universidad EAFIT" className="landing-logo" />
       </div>
     </div>
   );
@@ -774,6 +774,10 @@ function MainAppLayout({ onBackToLanding }) {
   const [currentView, setCurrentView] = useState("home"); // home | metodo | resultados | dashboard
   const [currentMetodoView, setCurrentMetodoView] = useState("insumos"); // insumos | ahp | rf
   const { activeCaseId, activeCase } = useCasesStore();
+  // Al cambiar de sección, empezar desde arriba
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentView]);
   const resultadosReady = Boolean(activeCase && activeCaseId && activeCaseId !== "nuevo");
 
   return (
@@ -890,12 +894,12 @@ function Introduccion({ onGoToMetodo }) {
 
         <div className="intro-image-placeholder">
           <img
-            src="/images/esquema_recarga.png"
+            src="./images/esquema_recarga.png"
             alt="Esquema conceptual de tipos de recarga gestionada de acuíferos"
             className="intro-image intro-image-small"
-            onClick={() => setZoomedImage("/images/esquema_recarga.png")}
+            onClick={() => setZoomedImage("./images/esquema_recarga.png")}
           />
-        <p className="intro-image-caption">Figura 1. Esquema conceptual de tipos de recarga gestionada de acuíferos.Fuente: INOWAS, 2018.</p>
+        <p className="intro-image-caption">Figura 1. Esquema conceptual de tipos de recarga gestionada de acuíferos. Fuente: INOWAS, 2018.</p>
         </div>
       </div>
 
@@ -1004,7 +1008,7 @@ function Introduccion({ onGoToMetodo }) {
           </div>
 
           <div className="intro-image-placeholder intro-water-image-box">
-            <img src="/images/Fuente_De_Recarga.png" alt="Esquema de fuentes de agua para MAR" className="intro-image" onClick={() => setZoomedImage("/images/Fuente_De_Recarga.png")} />
+            <img src="./images/Fuente_De_Recarga.png" alt="Esquema de fuentes de agua para MAR" className="intro-image" onClick={() => setZoomedImage("./images/Fuente_De_Recarga.png")} />
             <p className="intro-image-caption">Figura 3. Fuentes de agua utilizadas en proyectos MAR. Fuente: elaboración propia.</p>
           </div>
         </div>
@@ -1162,8 +1166,8 @@ function Introduccion({ onGoToMetodo }) {
           <article className="concept-step">
             <h3 className="concept-step-title">1. Objetivo y condiciones hidrogeológicas</h3>
             <p className="concept-step-text">La ruta inicia definiendo el objetivo y verificando la existencia de estudios básicos: caracterización del acuífero y modelos relevantes.</p>
-            <button type="button" className="concept-image-button" onClick={() => setZoomedImage("/images/figura-6a-esquema-conceptual-de-seleccion_300.jpg")}>
-              <img src="/images/figura-6a-esquema-conceptual-de-seleccion_300.jpg" alt="Ruta de selección: objetivos y primeros estudios hidrogeológicos" className="intro-image concept-image" />
+            <button type="button" className="concept-image-button" onClick={() => setZoomedImage("./images/figura-6a-esquema-conceptual-de-seleccion_300.jpg")}>
+              <img src="./images/figura-6a-esquema-conceptual-de-seleccion_300.jpg" alt="Ruta de selección: objetivos y primeros estudios hidrogeológicos" className="intro-image concept-image" />
             </button>
             <p className="concept-caption">Figura 4a. Inicio de la ruta y evaluación inicial de las condiciones del acuífero. Fuente: elaboración propia.</p>
           </article>
@@ -1171,8 +1175,8 @@ function Introduccion({ onGoToMetodo }) {
           <article className="concept-step">
             <h3 className="concept-step-title">2. Tipo de acuífero y propiedades clave</h3>
             <p className="concept-step-text">Se analiza si el acuífero es libre, semiconfinado o confinado y se evalúan parámetros clave para viabilidad de técnicas.</p>
-            <button type="button" className="concept-image-button" onClick={() => setZoomedImage("/images/figura-6b-esquema-conceptual-de-seleccion_300.jpg")}>
-              <img src="/images/figura-6b-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación del tipo de acuífero, permeabilidad y porosidad" className="intro-image concept-image" />
+            <button type="button" className="concept-image-button" onClick={() => setZoomedImage("./images/figura-6b-esquema-conceptual-de-seleccion_300.jpg")}>
+              <img src="./images/figura-6b-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación del tipo de acuífero, permeabilidad y porosidad" className="intro-image concept-image" />
             </button>
             <p className="concept-caption">Figura 4b. Evaluación del tipo de acuífero, la permeabilidad y la porosidad. Fuente: elaboración propia.</p>
           </article>
@@ -1180,8 +1184,8 @@ function Introduccion({ onGoToMetodo }) {
           <article className="concept-step">
             <h3 className="concept-step-title">3. Fuente de agua, calidad y capacidad</h3>
             <p className="concept-step-text">Se identifica la fuente, su calidad y compatibilidad normativa, y se contrasta volumen con almacenamiento.</p>
-            <button type="button" className="concept-image-button" onClick={() => setZoomedImage("/images/figura-6c-esquema-conceptual-de-seleccion_300.jpg")}>
-              <img src="/images/figura-6c-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación de fuente, calidad del agua y capacidad de almacenamiento" className="intro-image concept-image" />
+            <button type="button" className="concept-image-button" onClick={() => setZoomedImage("./images/figura-6c-esquema-conceptual-de-seleccion_300.jpg")}>
+              <img src="./images/figura-6c-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación de fuente, calidad del agua y capacidad de almacenamiento" className="intro-image concept-image" />
             </button>
             <p className="concept-caption">Figura 4c. Evaluación de la fuente de agua, la calidad y la capacidad de almacenamiento. Fuente: elaboración propia.</p>
           </article>
@@ -1189,8 +1193,8 @@ function Introduccion({ onGoToMetodo }) {
           <article className="concept-step">
             <h3 className="concept-step-title">4. Uso final, relieve y clima</h3>
             <p className="concept-step-text">Se define el uso final del agua y se caracterizan relieve y clima que condicionan operación e infraestructura.</p>
-            <button type="button" className="concept-image-button" onClick={() => setZoomedImage("/images/figura-6d-esquema-conceptual-de-seleccion_300.jpg")}>
-              <img src="/images/figura-6d-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación del uso final del agua, relieve y clima" className="intro-image concept-image" />
+            <button type="button" className="concept-image-button" onClick={() => setZoomedImage("./images/figura-6d-esquema-conceptual-de-seleccion_300.jpg")}>
+              <img src="./images/figura-6d-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación del uso final del agua, relieve y clima" className="intro-image concept-image" />
             </button>
             <p className="concept-caption">Figura 4d. Evaluación del uso final del agua, relieve y clima. Fuente: elaboración propia.</p>
           </article>
@@ -1198,8 +1202,8 @@ function Introduccion({ onGoToMetodo }) {
           <article className="concept-step">
             <h3 className="concept-step-title">5. Infraestructura y componente social</h3>
             <p className="concept-step-text">Se revisa infraestructura y contexto social para priorizar el grupo de técnicas a analizar.</p>
-            <button type="button" className="concept-image-button" onClick={() => setZoomedImage("/images/figura-6e-esquema-conceptual-de-seleccion_300.jpg")}>
-              <img src="/images/figura-6e-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación de infraestructura y componente social" className="intro-image concept-image" />
+            <button type="button" className="concept-image-button" onClick={() => setZoomedImage("./images/figura-6e-esquema-conceptual-de-seleccion_300.jpg")}>
+              <img src="./images/figura-6e-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación de infraestructura y componente social" className="intro-image concept-image" />
             </button>
             <p className="concept-caption">Figura 4e. Integración de infraestructura y componente social para priorizar el grupo de técnicas MAR. Fuente: elaboración propia.</p>
           </article>
@@ -1345,7 +1349,7 @@ function Metodologia({ currentMetodoView, setCurrentMetodoView }) {
       </p>
 
       <div className="metodo-hero">
-        <img src="/images/Metodologia_SIGMMA-MAR.png" alt="Metodología general SIGMMA-MAR" className="metodo-image" onClick={() => setZoomedImage("/images/Metodologia_SIGMMA-MAR.png")} />
+        <img src="./images/Metodologia_SIGMMA-MAR.png" alt="Metodología general SIGMMA-MAR" className="metodo-image" onClick={() => setZoomedImage("./images/Metodologia_SIGMMA-MAR.png")} />
         <p className="metodo-caption">Figura 5. Metodología general SIGMMA-MAR para la selección del grupo de técnicas de recarga gestionada de acuíferos. Fuente: elaboración propia.</p>
       </div>
 
@@ -2693,7 +2697,7 @@ function FaseInsumos({ onContinueToPhase2 } = {}) {
         top: `${fr.y * 100}%`,
         width: `${fr.w * 100}%`,
         height: `${fr.h * 100}%`,
-        border: "2px solid rgba(37,99,235,.95)",
+        border: "2px solid rgba(21, 129, 173,.95)",
         borderRadius: 10,
         pointerEvents: "none",
       };
@@ -2704,16 +2708,16 @@ function FaseInsumos({ onContinueToPhase2 } = {}) {
         <div style={{ fontWeight: 900, marginBottom: 6 }}>Marcación obligatoria</div>
 
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
-          <button type="button" disabled={disabled} onClick={() => setMode("north")} style={{ padding: "7px 10px", borderRadius: 10, border: "1px solid rgba(0,0,0,.15)", background: mode === "north" ? "rgba(37,99,235,.10)" : "#fff", fontWeight: 800, cursor: "pointer" }}>
+          <button type="button" disabled={disabled} onClick={() => setMode("north")} style={{ padding: "7px 10px", borderRadius: 10, border: "1px solid rgba(0,0,0,.15)", background: mode === "north" ? "rgba(21, 129, 173,.10)" : "#fff", fontWeight: 800, cursor: "pointer" }}>
             Marcar Norte
           </button>
-          <button type="button" disabled={disabled} onClick={() => setMode("scale")} style={{ padding: "7px 10px", borderRadius: 10, border: "1px solid rgba(0,0,0,.15)", background: mode === "scale" ? "rgba(37,99,235,.10)" : "#fff", fontWeight: 800, cursor: "pointer" }}>
+          <button type="button" disabled={disabled} onClick={() => setMode("scale")} style={{ padding: "7px 10px", borderRadius: 10, border: "1px solid rgba(0,0,0,.15)", background: mode === "scale" ? "rgba(21, 129, 173,.10)" : "#fff", fontWeight: 800, cursor: "pointer" }}>
             Marcar Escala
           </button>
-          <button type="button" disabled={disabled} onClick={() => setMode("legend")} style={{ padding: "7px 10px", borderRadius: 10, border: "1px solid rgba(0,0,0,.15)", background: mode === "legend" ? "rgba(37,99,235,.10)" : "#fff", fontWeight: 800, cursor: "pointer" }}>
+          <button type="button" disabled={disabled} onClick={() => setMode("legend")} style={{ padding: "7px 10px", borderRadius: 10, border: "1px solid rgba(0,0,0,.15)", background: mode === "legend" ? "rgba(21, 129, 173,.10)" : "#fff", fontWeight: 800, cursor: "pointer" }}>
             Marcar Leyenda
           </button>
-          <button type="button" disabled={disabled} onClick={() => setMode("polygon")} style={{ padding: "7px 10px", borderRadius: 10, border: "1px solid rgba(0,0,0,.15)", background: mode === "polygon" ? "rgba(37,99,235,.10)" : "#fff", fontWeight: 800, cursor: "pointer" }}>
+          <button type="button" disabled={disabled} onClick={() => setMode("polygon")} style={{ padding: "7px 10px", borderRadius: 10, border: "1px solid rgba(0,0,0,.15)", background: mode === "polygon" ? "rgba(21, 129, 173,.10)" : "#fff", fontWeight: 800, cursor: "pointer" }}>
             Marcar Polígono
           </button>
           <button type="button" onClick={() => setMode(null)} style={{ padding: "7px 10px", borderRadius: 10, border: "1px solid rgba(0,0,0,.15)", background: "#fff", fontWeight: 800, opacity: 0.8, cursor: "pointer" }}>
@@ -2771,7 +2775,7 @@ function FaseInsumos({ onContinueToPhase2 } = {}) {
 
           {requiredKeys.map((k) => (
             <div key={k} style={boxStyle(marks?.[k])}>
-              <div style={{ position: "absolute", top: -10, left: 8, background: "#2563eb", color: "#fff", fontSize: 11, padding: "2px 6px", borderRadius: 999, pointerEvents: "none" }}>
+              <div style={{ position: "absolute", top: -10, left: 8, background: "#12729a", color: "#fff", fontSize: 11, padding: "2px 6px", borderRadius: 999, pointerEvents: "none" }}>
                 {k}
               </div>
 
@@ -3782,7 +3786,7 @@ function Phase2IntroTextBlock() {
           padding: "10px 16px",
           borderRadius: 999,
           border: "1px solid rgba(0,0,0,.18)",
-          background: active ? "#2563eb" : "transparent",
+          background: active ? "#12729a" : "transparent",
           color: active ? "#fff" : "inherit",
           fontWeight: 700,
           cursor: "pointer",
@@ -4095,7 +4099,7 @@ function formatCaseResultsDateLabel(caseData) {
     caseData?.phase2?.updatedAtISO || caseData?.updatedAtISO || caseData?.createdAtISO;
   const date = iso ? new Date(iso) : new Date();
   if (Number.isNaN(date.getTime())) return "Fecha no disponible";
-  return date.toLocaleString();
+  return date.toLocaleString("es-CO");
 }
 
 
@@ -4444,7 +4448,7 @@ function Dashboard() {
 
   return (
     <section className="panel-card">
-      <h1>Dashboard de casos MAR</h1>
+      <h1 className="metodo-title">Resumen de casos MAR</h1>
       <p style={{ marginTop: 6, opacity: 0.85 }}>
         Casos guardados: <strong>{total}</strong> &nbsp;•&nbsp; Con mapas: <strong>{conMapas}</strong>
       </p>

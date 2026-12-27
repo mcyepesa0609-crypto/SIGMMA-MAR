@@ -10,7 +10,7 @@ export const TECH_GROUPS = [
       {
         id: "1.1",
         name: "Presas de recarga",
-        icon: "/images/Presas_de_recarga.png",
+        icon: "./images/Presas_de_recarga.png",
         definition: `Estructuras construidas en cauces de ríos efímeros para retener temporalmente el agua y promover su infiltración en el acuífero subyacente. Funcionan interceptando el flujo y permitiendo que el agua se infiltre progresivamente a través del lecho del río, aumentando el almacenamiento en acuíferos libres.`,
         refs: `IGRAC, 2007; Hannappel et al., 2014; Bonilla-Valverde et al., 2018; Stefan & Ansems, 2018; Maliva, 2020; Dillon et al., 2022.`
       },

@@ -1,8 +1,8 @@
 :root {
   --bg: #e5f0fb;
   --sidebar-bg: #0f172a;
-  --accent: #2563eb;
-  --accent-soft: #dbeafe;
+  --accent: #12729a;
+  --accent-soft: #e3f2f9;
   --text-main: #111827;
   --text-muted: #4b5563;
 
@@ -112,6 +112,7 @@ textarea {
   bottom: 0;
   height: 38%;
   max-height: 200px;
+  pointer-events: none; /* que la imagen no bloquee el botón en pantallas pequeñas */
 }
 
 .landing-logo {
@@ -214,7 +215,7 @@ body {
   align-items: center;
   justify-content: flex-start;
   padding: 0.55rem 0.8rem;
-  color: #cbd5f5;
+  color: #c5d8e4;
   border-radius: 0.4rem;
   cursor: pointer;
   font-size: 0.95rem;
@@ -227,7 +228,7 @@ body {
 }
 
 .nav-btn.active {
-  background: #1d4ed8;
+  background: #0b3c5d;
   color: white;
 }
 
@@ -289,7 +290,7 @@ h2 {
 }
 
 .tab {
-  border: 1px solid #cbd5f5;
+  border: 1px solid #c5d8e4;
   background: #ffffff;
   color: #111827;
   padding: 0.55rem 0.95rem;
@@ -318,7 +319,7 @@ h2 {
   padding: 0.22em 0.75em;
 
   border-radius: 999px;
-  background: #2563eb;
+  background: #12729a;
   color: #ffffff;
   font-weight: 800;
   font-size: 1em;     /* igual al texto del tab */
@@ -328,7 +329,7 @@ h2 {
 
 .tab.active .tab-phase-icon {
   background: #ffffff;
-  color: #2563eb;
+  color: #12729a;
 }
 
 /* Figura de la metodología general */
@@ -528,8 +529,8 @@ h2 {
   display: inline-block;
   font-size: 1.3rem;
   font-weight: 600;
-  color: #1d4ed8;
-  background: #dbeafe;
+  color: #0b3c5d;
+  background: #e3f2f9;
   border-radius: 999px;
   padding: 0.15rem 0.6rem;
   margin-bottom: 0.4rem;
@@ -549,12 +550,12 @@ h2 {
 
 /* Colores por grupo (pasteles) */
 .tech-group-card.group-1 {
-  background: #eff6ff;
-  border-color: #bfdbfe;
+  background: #eef7fb;
+  border-color: #c5dfec;
 }
 .tech-group-card.group-1.active {
-  background: #dbeafe;
-  border-color: #60a5fa;
+  background: #e3f2f9;
+  border-color: #1581ad;
 }
 .tech-group-card.group-2 {
   background: #ecfdf3;
@@ -606,13 +607,13 @@ h2 {
 }
 
 .tech-item.active {
-  border-color: #2563eb;
-  background: #eff6ff;
+  border-color: #12729a;
+  background: #eef7fb;
 }
 
 .tech-item.group-1.active {
-  border-color: #60a5fa;
-  background: #eff6ff;
+  border-color: #1581ad;
+  background: #eef7fb;
 }
 .tech-item.group-2.active {
   border-color: #4ade80;
@@ -627,7 +628,7 @@ h2 {
   width: 42px;
   height: 42px;
   border-radius: 999px;
-  background: #1d4ed8;
+  background: #0b3c5d;
   color: white;
   display: flex;
   align-items: center;
@@ -639,7 +640,7 @@ h2 {
 }
 
 .tech-icon-placeholder.group-1 {
-  background: #60a5fa;
+  background: #1581ad;
 }
 .tech-icon-placeholder.group-2 {
   background: #22c55e;
@@ -681,8 +682,8 @@ h2 {
 }
 
 .tech-detail.group-1 {
-  border-color: #bfdbfe;
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12);
+  border-color: #c5dfec;
+  box-shadow: 0 12px 24px rgba(21, 129, 173, 0.12);
 }
 .tech-detail.group-2 {
   border-color: #bbf7d0;
@@ -724,7 +725,7 @@ h2 {
 }
 
 .tech-detail-icon-button:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #12729a;
   outline-offset: 3px;
 }
 
@@ -865,7 +866,7 @@ h2 {
   padding: 1rem 1.25rem;
   border-radius: 1rem;
   background: linear-gradient(120deg, rgba(219, 234, 254, 0.9), rgba(219, 244, 253, 0.95));
-  border: 1px solid #bfdbfe;
+  border: 1px solid #c5dfec;
 }
 
 .intro-metodo-text {
@@ -890,15 +891,15 @@ h2 {
   padding: 0.75rem 1.4rem;
   font-size: 0.95rem;
   font-weight: 700;
-  background: #2563eb;
+  background: #12729a;
   color: white;
   cursor: pointer;
-  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 10px 20px rgba(21, 129, 173, 0.35);
   white-space: nowrap;
 }
 
 .intro-metodo-button:hover {
-  background: #1d4ed8;
+  background: #0b3c5d;
 }
 
 /* ================================ METODOLOGÍA ================================ */
@@ -1062,7 +1063,7 @@ h2 {
 .fase-insumos-left {
   background: #ffffff;
   border-radius: 0.75rem;
-  border: 1px solid #dbeafe;
+  border: 1px solid #e3f2f9;
   box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
   padding: 0.75rem 0.75rem 0.9rem;
   min-width: 0;
@@ -1113,16 +1114,16 @@ h2 {
   flex: 1;
   padding: 0.5rem 0.55rem;
   border-radius: 0.5rem;
-  border: 1px solid #cbd5f5;
-  background: #eef2ff;
+  border: 1px solid #c5d8e4;
+  background: #eef7fb;
   font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
 }
 
 .insumos-tab-btn.active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #12729a;
+  border-color: #12729a;
   color: #ffffff;
 }
 
@@ -1228,11 +1229,11 @@ h2 {
 /* Colores tipo imagen */
 .insumos-module-btn.mod-geologico {
   background: #f3fbff;
-  border-color: #dbeafe;
+  border-color: #e3f2f9;
 }
 .insumos-module-btn.mod-hidraulico {
   background: #f3fbff;
-  border-color: #dbeafe;
+  border-color: #e3f2f9;
 }
 .insumos-module-btn.mod-hidrologico {
   background: #f4feff;
@@ -1269,7 +1270,7 @@ h2 {
 
 .insumos-module-btn.active {
   box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
-  border-color: #2563eb;
+  border-color: #12729a;
 }
 
 /* Tab MAPAS en la columna izquierda */
@@ -1400,11 +1401,11 @@ h2 {
 /* ✅ Herencia de color en panel derecho (por módulo) */
 .fase-insumos-right.mod-geologico {
   background: #f3fbff;
-  border-color: #dbeafe;
+  border-color: #e3f2f9;
 }
 .fase-insumos-right.mod-hidraulico {
   background: #f3fbff;
-  border-color: #dbeafe;
+  border-color: #e3f2f9;
 }
 .fase-insumos-right.mod-hidrologico {
   background: #f4feff;
@@ -1490,10 +1491,10 @@ h2 {
   margin: 0.4rem 0 0.6rem;
   padding: 0.5rem 0.65rem;
   border-radius: 10px;
-  background: #eef2ff;
-  border: 1px solid #c7d2fe;
+  background: #eef7fb;
+  border: 1px solid #c5dfec;
   font-size: 0.85rem;
-  color: #1e3a8a;
+  color: #0b3c5d;
 }
 
 .insumos-module-fields {
@@ -1630,8 +1631,8 @@ h2 {
 }
 
 .insumos-map-add-btn {
-  border: 1px solid #1d4ed8;
-  background: #1d4ed8;
+  border: 1px solid #0b3c5d;
+  background: #0b3c5d;
   color: #fff;
   border-radius: 10px;
   padding: 0.4rem 0.75rem;
@@ -1661,8 +1662,8 @@ h2 {
 }
 
 .insumos-map-btn.active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #12729a;
+  border-color: #12729a;
   color: #ffffff;
 }
 
@@ -1828,8 +1829,9 @@ h2 {
   .fase-insumos-right {
     box-shadow: none !important;
   }
+}
 
-  .insumos-map-validation {
+.insumos-map-validation {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px dashed #d1d5db;
@@ -2018,7 +2020,7 @@ h2 {
   margin-top: 0.9rem;
   padding: 0.8rem 0.95rem;
   border-radius: 14px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #c5dfec;
   background: rgba(219, 234, 254, 0.55);
 }
 
@@ -2038,6 +2040,374 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+
+/* ================================ ESTILO GENERAL (PALETA DE LA PORTADA) ================================ */
+:root {
+  --bg: #f4f7fb;
+  --sidebar-bg: #0b3c5d;
+  --text-main: #132a3a;
+  --text-muted: #4d6372;
+  --linea: #d9e5ed;
 }
 
+#root {
+  width: 100%;
+  min-width: 0;
+}
 
+.app-layout {
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  padding: 28px 18px;
+}
+
+.logo {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.sidebar-subtitle {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #c3dcea;
+  margin: 0 0 26px;
+}
+
+.nav-btn {
+  flex-direction: row-reverse;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: #dbeaf3;
+}
+
+.nav-icon {
+  margin: 0;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-btn.active {
+  background: #ffffff;
+  color: #0b3c5d;
+  font-weight: 700;
+}
+
+.back-home-btn {
+  background: transparent;
+  color: #dbeaf3;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+}
+
+.back-home-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.content {
+  padding: 40px 48px;
+}
+
+.content > section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Títulos */
+.intro-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #12729a;
+  margin: 0 0 4px;
+}
+
+.intro-mar-main,
+.metodo-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: left;
+  color: #0b3c5d;
+  margin: 0 0 18px;
+}
+
+.intro-heading {
+  font-size: 1.7rem;
+  color: #0b3c5d;
+}
+
+/* Textos justificados, con división de palabras para evitar huecos */
+.intro-text,
+.intro-list,
+.metodo-text-main,
+.fase-insumos-intro,
+.fase-insumos-list,
+.fase2-intro-p,
+.fase2-route-p,
+.concept-step-text,
+.intro-metodo-copy,
+.tech-detail-text,
+.panel-card p,
+.panel-card li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.content strong {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+/* En tarjetas angostas y tablas, justificar dejaría huecos entre palabras */
+.panel-card [style*="grid-template-columns"] p,
+.panel-card button,
+.panel-card table,
+.panel-card table p,
+.panel-card table li {
+  text-align: left;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+.intro-text,
+.metodo-text-main {
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+/* Tarjetas y figuras: borde fino en lugar de sombras */
+.panel-card,
+.intro-image-placeholder,
+.metodo-hero,
+.concept-step,
+.fase2-route-card,
+.fase-insumos-left,
+.fase-insumos-right,
+.tech-detail,
+.tech-detail.group-1,
+.tech-detail.group-2,
+.tech-detail.group-3 {
+  background: #ffffff;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.panel-card {
+  padding: 24px 28px;
+}
+
+.metodo-image {
+  box-shadow: none;
+}
+
+.intro-image {
+  border-radius: 6px;
+}
+
+/* Grupos de técnicas */
+.tech-group-card.group-1,
+.tech-group-card.group-2,
+.tech-group-card.group-3 {
+  background: #ffffff;
+  border: 1px solid var(--linea);
+  border-top: 5px solid #1581ad;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tech-group-card.group-1 {
+  border-top-color: #7cc7e6;
+}
+
+.tech-group-card.group-3 {
+  border-top-color: #0d566f;
+}
+
+.tech-group-card.group-1.active,
+.tech-group-card.group-2.active,
+.tech-group-card.group-3.active {
+  background: #e3f2f9;
+  border-color: #1581ad;
+  box-shadow: none;
+}
+
+.tech-group-tag {
+  background: none;
+  padding: 0;
+  font-size: 1rem;
+  color: #12729a;
+}
+
+.tech-item.group-1.active,
+.tech-item.group-2.active,
+.tech-item.group-3.active {
+  background: #e3f2f9;
+  border-color: #1581ad;
+}
+
+.tech-icon-placeholder.group-1,
+.tech-icon-placeholder.group-2,
+.tech-icon-placeholder.group-3 {
+  background: #1581ad;
+  flex: 0 0 42px;
+}
+
+/* Botones y pestañas */
+.tab {
+  border-radius: 8px;
+}
+
+.tab.active {
+  background: #0b3c5d;
+  border-color: #0b3c5d;
+}
+
+.tab:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tab-phase-icon {
+  background: #e3f2f9;
+  color: #0b3c5d;
+  border-radius: 5px;
+}
+
+.tab.active .tab-phase-icon {
+  color: #0b3c5d;
+}
+
+.intro-metodo-cta-inner {
+  background: #e3f2f9;
+  border-color: #c5dfec;
+  border-radius: 10px;
+}
+
+.intro-metodo-button {
+  background: #0b3c5d;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.intro-metodo-button:hover {
+  background: #12729a;
+}
+
+/* Módulos de insumos: un solo color, sin arcoíris */
+.fase-insumos-left .insumos-module-btn {
+  background: #ffffff;
+  border-color: var(--linea);
+  color: var(--text-main);
+}
+
+.fase-insumos-left .insumos-module-btn.active {
+  background: #e3f2f9;
+  border-color: #1581ad;
+  box-shadow: none;
+}
+
+.fase-insumos-layout > .fase-insumos-right {
+  background: #ffffff;
+  border-color: var(--linea);
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    display: block;
+  }
+
+  .sidebar {
+    height: auto;
+    padding: 12px 14px;
+    z-index: 5;
+  }
+
+  .sidebar-subtitle {
+    display: none;
+  }
+
+  .logo {
+    font-size: 1.05rem;
+  }
+
+  .main-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .nav-btn {
+    width: auto;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .nav-icon {
+    display: none;
+  }
+
+  .sidebar-footer {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .back-home-btn {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+
+  .content {
+    padding: 24px 18px;
+  }
+
+  .panel-card {
+    padding: 18px 16px;
+  }
+
+  .intro-mar-main,
+  .metodo-title {
+    font-size: 1.8rem;
+  }
+
+  /* Portada: solo en pantallas pequeñas, espacio para que las montañas no tapen el botón */
+  .landing {
+    padding: 1rem;
+  }
+
+  .landing-card {
+    box-sizing: border-box;
+    width: 100%;
+    padding-bottom: 210px;
+    overflow: hidden;
+  }
+
+  .landing-graphic {
+    height: auto;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .landing-logo {
+    top: auto;
+    bottom: 160px;
+  }
+}

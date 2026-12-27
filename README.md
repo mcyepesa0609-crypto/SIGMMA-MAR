@@ -1,16 +1,19 @@
-# React + Vite
+# SIGMMA-MAR
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plataforma web para la selección de técnicas de recarga gestionada de acuíferos (MAR).
 
-Currently, two official plugins are available:
+Página: https://mcyepesa0609-crypto.github.io/SIGMMA-MAR/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Cómo está organizado
 
-## React Compiler
+- `frontend-sigmma/`: código fuente. **Los cambios se hacen aquí.**
+- `index.html`, `assets/` e `images/` (en la raíz): versión compilada, que es la que muestra GitHub Pages. No se edita a mano.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Cómo actualizar la página
 
-## Expanding the ESLint configuration
+Dentro de `frontend-sigmma/`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. `npm install` (solo la primera vez)
+2. `npm run dev` para ver los cambios en el computador
+3. `npm run publicar` para compilar y copiar el resultado a la raíz
+4. Subir los cambios a GitHub

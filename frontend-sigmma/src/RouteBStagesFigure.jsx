@@ -49,9 +49,7 @@ export function RouteBStagesFigure() {
                     textAlign: "left",
                     background: palette.bg,
                     border: `1px solid ${palette.border}`,
-                    cursor: "pointer",
                   }}
-                  onClick={() => handleStageClick(idx)}
                 >
                   <div style={{ fontWeight: 800 }}>{stage.title}</div>
                   <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 4 }}>

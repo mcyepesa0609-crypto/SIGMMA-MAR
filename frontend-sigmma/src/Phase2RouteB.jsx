@@ -33,7 +33,7 @@ export default function Phase2RouteB() {
       <div
         key={scenario.id}
         style={{
-          border: isSelected ? "2px solid #2563eb" : "1px solid rgba(0,0,0,.12)",
+          border: isSelected ? "2px solid #12729a" : "1px solid rgba(0,0,0,.12)",
           borderRadius: 14,
           padding: 16,
           background: isSelected ? "#eef5ff" : "#ffffff",
@@ -66,8 +66,8 @@ export default function Phase2RouteB() {
           style={{
             borderRadius: 12,
             padding: "8px 14px",
-            border: "1.5px solid #1d4ed8",
-            background: isSelected ? "#1d4ed8" : "#fff",
+            border: "1.5px solid #0b3c5d",
+            background: isSelected ? "#0b3c5d" : "#fff",
             color: isSelected ? "#fff" : "#111827",
             fontWeight: 700,
             marginTop: 10,
@@ -119,13 +119,13 @@ export default function Phase2RouteB() {
         >
           <div style={{ fontWeight: 700, marginBottom: 4, fontSize: 20 }}>Glosario</div>
           <div style={{ fontSize: 16 }}>
-            <strong>Grupo (G1)</strong>: Infiltración superficial.
+            <strong>Grupo (G1)</strong>: Intervención de corrientes superficiales.
           </div>
           <div style={{ fontSize: 16 }}>
             <strong>Grupo (G2)</strong>: Recarga mediante pozos y perforaciones.
           </div>
           <div style={{ fontSize: 16 }}>
-            <strong>Grupo (G3)</strong>: Intervención del cauce.
+            <strong>Grupo (G3)</strong>: Infiltración superficial.
           </div>
           <div style={{ fontSize: 16 }}>
             <strong>V</strong>: variables/preguntas del esquema conceptual (V1-V35), descritos en la Introducción.

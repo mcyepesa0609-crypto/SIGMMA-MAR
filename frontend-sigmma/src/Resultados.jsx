@@ -66,7 +66,7 @@ const CRITERION_TITLES = {
   C5: "Criterio C5 - Aspectos socioambientales",
 };
 
-const HERO_ICON_PATH = "/images/hero-mountains.png";
+const HERO_ICON_PATH = "./images/hero-mountains.png";
 
 const MAP_LAYER_DEFINITIONS = (() => {
   const map = new Map();
@@ -129,20 +129,20 @@ function getTechniqueIcon(tech) {
   if (tech.id && TECH_ICON_BY_ID[tech.id]) return TECH_ICON_BY_ID[tech.id];
   const nameKey = normalizeToken(tech.name);
   const iconMap = {
-    "presas de recarga": "/images/Presas_de_recarga.png",
-    "presas subterraneas": "/images/Presas_subterraneas.png",
-    "presas de arena": "/images/Presas_de_arena.png",
-    "filtracion de ribera": "/images/Filtracion_de_ribera.png",
-    asr: "/images/ASR.png",
-    astr: "/images/ASTR.png",
-    "pozos secos": "/images/Pozos_secos.png",
-    "estanques y cuencas de infiltracion": "/images/Estanque_infiltracion.png",
-    "tratamiento suelo-acuifero": "/images/SAT.png",
-    "galerias de infiltracion": "/images/Galerias_infiltracion.png",
-    "inundaciones controladas": "/images/Inundaciones_controladas.png",
-    "exceso de riego": "/images/Exceso_de_irrigacion.png",
-    "dunas de infiltracion": "/images/Dunas_de_infiltracion.png",
-    lluvia: "/images/Lluvia.png",
+    "presas de recarga": "./images/Presas_de_recarga.png",
+    "presas subterraneas": "./images/Presas_subterraneas.png",
+    "presas de arena": "./images/Presas_de_arena.png",
+    "filtracion de ribera": "./images/Filtracion_de_ribera.png",
+    asr: "./images/ASR.png",
+    astr: "./images/ASTR.png",
+    "pozos secos": "./images/Pozos_secos.png",
+    "estanques y cuencas de infiltracion": "./images/Estanque_infiltracion.png",
+    "tratamiento suelo-acuifero": "./images/SAT.png",
+    "galerias de infiltracion": "./images/Galerias_infiltracion.png",
+    "inundaciones controladas": "./images/Inundaciones_controladas.png",
+    "exceso de riego": "./images/Exceso_de_irrigacion.png",
+    "dunas de infiltracion": "./images/Dunas_de_infiltracion.png",
+    lluvia: "./images/Lluvia.png",
   };
   return iconMap[nameKey] || null;
 }
@@ -171,20 +171,20 @@ function describeVariableValue(variable) {
 }
 
 const TECH_ICON_BY_ID = {
-  "1.1": "/images/Presas_de_recarga.png",
-  "1.2": "/images/Presas_subterraneas.png",
-  "1.3": "/images/Presas_de_arena.png",
-  "1.4": "/images/Filtracion_de_ribera.png",
-  "2.1": "/images/ASR.png",
-  "2.2": "/images/ASTR.png",
-  "2.3": "/images/Pozos_secos.png",
-  "3.1": "/images/Estanque_infiltracion.png",
-  "3.2": "/images/SAT.png",
-  "3.3": "/images/Galerias_infiltracion.png",
-  "3.4": "/images/Inundaciones_controladas.png",
-  "3.5": "/images/Exceso_de_irrigacion.png",
-  "3.6": "/images/Dunas_de_infiltracion.png",
-  "3.7": "/images/Lluvia.png",
+  "1.1": "./images/Presas_de_recarga.png",
+  "1.2": "./images/Presas_subterraneas.png",
+  "1.3": "./images/Presas_de_arena.png",
+  "1.4": "./images/Filtracion_de_ribera.png",
+  "2.1": "./images/ASR.png",
+  "2.2": "./images/ASTR.png",
+  "2.3": "./images/Pozos_secos.png",
+  "3.1": "./images/Estanque_infiltracion.png",
+  "3.2": "./images/SAT.png",
+  "3.3": "./images/Galerias_infiltracion.png",
+  "3.4": "./images/Inundaciones_controladas.png",
+  "3.5": "./images/Exceso_de_irrigacion.png",
+  "3.6": "./images/Dunas_de_infiltracion.png",
+  "3.7": "./images/Lluvia.png",
 };
 
 function serializeCaseForFingerprint(caseData) {
@@ -559,7 +559,7 @@ export default function Resultados({ ready = false }) {
     const id = activeCase?.id || activeCase?.caseId || "N/A";
     const user = activeCase?.usuario || activeCase?.usuarioResponsable || "Anon.";
     const location = activeCase?.ubicacion || "No definida";
-    const dateLabel = new Date().toLocaleString(undefined, {
+    const dateLabel = new Date().toLocaleString("es-CO", {
       weekday: "long",
       day: "numeric",
       month: "long",
@@ -952,6 +952,7 @@ export default function Resultados({ ready = false }) {
           background: "#ffffff",
           padding: "20px",
           width: "100%",
+          boxSizing: "border-box",
           boxShadow: "0 20px 45px rgba(15,23,42,0.08)",
         }}
       >
@@ -967,7 +968,7 @@ export default function Resultados({ ready = false }) {
               width: "100%",
               borderCollapse: "collapse",
               fontSize: 14,
-              minWidth: 800,
+              minWidth: 740,
             }}
           >
             <thead>
@@ -980,12 +981,12 @@ export default function Resultados({ ready = false }) {
                   <th
                     key={`wlc-detail-header-${label}`}
                     style={{
-                      textAlign: "left",
-                      padding: "10px 14px",
+                      textAlign: label === "Criterio" ? "left" : "center",
+                      padding: "10px 8px",
                       borderBottom: "2px solid rgba(148, 163, 184, 0.6)",
                       fontSize: 12,
                       whiteSpace: "nowrap",
-                      minWidth: label === "Criterio" ? 180 : 110,
+                      minWidth: label === "Criterio" ? 150 : 72,
                     }}
                   >
                     {label}
@@ -996,12 +997,12 @@ export default function Resultados({ ready = false }) {
             <tbody>
               {wlcResults.rows.map((row, idx) => {
                 const isTotalRow = row.id === "TOTAL_IDONEIDAD";
-                const rowBackground = isTotalRow ? "#eef2ff" : idx % 2 === 0 ? "#ffffff" : "#f8fafc";
+                const rowBackground = isTotalRow ? "#eef7fb" : idx % 2 === 0 ? "#ffffff" : "#f8fafc";
                 return (
                   <tr key={`wlc-detail-row-${row.id || idx}`} style={{ background: rowBackground }}>
                     <td
                       style={{
-                        padding: "12px 14px",
+                        padding: "12px 8px",
                         borderBottom: "1px solid rgba(148, 163, 184, 0.35)",
                         fontWeight: isTotalRow ? 800 : 600,
                         fontSize: 13,
@@ -1011,7 +1012,7 @@ export default function Resultados({ ready = false }) {
                     </td>
                     <td
                       style={{
-                        padding: "12px 14px",
+                        padding: "12px 8px",
                         borderBottom: "1px solid rgba(148, 163, 184, 0.35)",
                         textAlign: "center",
                         fontSize: 13,
@@ -1029,7 +1030,7 @@ export default function Resultados({ ready = false }) {
                         <td
                           key={`wlc-detail-cell-${row.id || idx}-${col.key}`}
                           style={{
-                            padding: "12px 14px",
+                            padding: "12px 8px",
                             borderBottom: "1px solid rgba(148, 163, 184, 0.35)",
                             textAlign: "center",
                             fontWeight: col.type === "contribution" ? 700 : 600,
@@ -1473,7 +1474,7 @@ export default function Resultados({ ready = false }) {
     textY += 20;
     doc.setFontSize(12);
     doc.setFont(undefined, "bold");
-    doc.setTextColor("#1d4ed8");
+    doc.setTextColor("#0b3c5d");
     doc.text(SCENARIO_TITLES[scenarioId] || "Ruta metodológica", textX, textY);
     textY += 18;
     doc.setFont(undefined, "normal");
@@ -1488,7 +1489,7 @@ export default function Resultados({ ready = false }) {
     textY += 36;
     doc.setFontSize(12);
     doc.setFont(undefined, "bold");
-    doc.setTextColor("#1d4ed8");
+    doc.setTextColor("#0b3c5d");
     doc.text(`Variables diligenciadas ${completedScenario2}/${SCENARIO2_REQUIRED_IDS.length}`, textX, textY);
     y += boxHeight + 20;
 
@@ -1676,7 +1677,7 @@ export default function Resultados({ ready = false }) {
       const lambdaLabel = Number.isFinite(results.lambdaMax) ? results.lambdaMax.toFixed(3) : "-";
       const ciLabel = Number.isFinite(results.ci) ? results.ci.toFixed(3) : "-";
       const crLabel = Number.isFinite(results.cr) ? formatPercent(results.cr) : "-";
-      doc.text(`λmax: ${lambdaLabel} · CI: ${ciLabel} · CR: ${crLabel}`, tableLeft, currentY, {
+      doc.text(`Lambda máx.: ${lambdaLabel} · CI: ${ciLabel} · CR: ${crLabel}`, tableLeft, currentY, {
         maxWidth: sectionWidth,
       });
       currentY += 16;
@@ -1736,7 +1737,7 @@ export default function Resultados({ ready = false }) {
       doc.setFontSize(14);
       doc.setFont(undefined, "normal");
       doc.setTextColor("#475569");
-      doc.text("CR ≤ 10% se considera aceptable según Saaty.", tableLeft, currentY);
+      doc.text("Un CR de hasta 10 % se considera aceptable según Saaty.", tableLeft, currentY);
       currentY += 14;
       currentY += 12;
       const weightTableTitle = "Pesos (prioridades)";
@@ -1928,7 +1929,7 @@ export default function Resultados({ ready = false }) {
           currentY = padding;
           renderHeaderRow();
         }
-        const rowBackground = isTotalRow ? "#eef2ff" : rowIndex % 2 === 0 ? "#ffffff" : "#f8fafc";
+        const rowBackground = isTotalRow ? "#eef7fb" : rowIndex % 2 === 0 ? "#ffffff" : "#f8fafc";
         doc.setFillColor(rowBackground);
         doc.rect(tableLeft, currentY, tableWidth, rowHeight + 2, "F");
         doc.setFontSize(12);
@@ -2131,7 +2132,7 @@ export default function Resultados({ ready = false }) {
       doc.roundedRect(tableLeft, currentY, tableWidth, headerHeight, 8, 8, "FD");
       doc.setFontSize(12);
       doc.setFont(undefined, "bold");
-      doc.setTextColor("#1d4ed8");
+      doc.setTextColor("#0b3c5d");
       doc.text(criterion.label, tableLeft + 10, currentY + 17);
       currentY += headerHeight + 8;
       const headerRowHeight = 20;
@@ -2226,7 +2227,7 @@ export default function Resultados({ ready = false }) {
         padding: 26,
         background: "#eef2f7",
         borderRadius: 24,
-        border: "1px solid rgba(37, 99, 235, 0.2)",
+        border: "1px solid rgba(21, 129, 173, 0.2)",
         display: "flex",
         flexDirection: "column",
         gap: 20,
@@ -2259,7 +2260,7 @@ export default function Resultados({ ready = false }) {
         >
           <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.18em", textAlign: "center" }}>SIGMMA-MAR</span>
           <img
-            src="/images/hero-mountains.png"
+            src="./images/hero-mountains.png"
             alt="Marca SIGMMA-MAR"
             style={{ width: 56, height: "auto", display: "block" }}
           />
@@ -2293,17 +2294,17 @@ export default function Resultados({ ready = false }) {
       </div>
       <div
         style={{
-          background: "#eef4ff",
+          background: "#eef7fb",
           borderRadius: 24,
-          border: "2px solid #1d4ed8",
+          border: "2px solid #0b3c5d",
           padding: 26,
           display: "flex",
           flexDirection: "column",
           gap: 18,
-          boxShadow: "0 25px 55px rgba(37, 99, 235, 0.25)",
+          boxShadow: "0 25px 55px rgba(21, 129, 173, 0.25)",
         }}
       >
-        <div style={{ fontSize: 22, fontWeight: 700, color: "#0a1b43" }}>Escenario de información</div>
+        <div style={{ fontSize: 22, fontWeight: 700, color: "#0b3c5d" }}>Escenario de información</div>
         <div
           style={{
             display: "flex",
@@ -2314,7 +2315,7 @@ export default function Resultados({ ready = false }) {
           }}
         >
           <div>
-            <div style={{ fontSize: 18, fontWeight: 700, color: "#1d4ed8" }}>
+            <div style={{ fontSize: 18, fontWeight: 700, color: "#0b3c5d" }}>
               {SCENARIO_TITLES[scenarioId] || "Ruta metodológica en construcción"}
             </div>
             <div style={{ fontSize: 14, color: "#1f2937", maxWidth: 520 }}>
@@ -2326,7 +2327,7 @@ export default function Resultados({ ready = false }) {
             style={{
               borderRadius: 14,
               padding: "10px 18px",
-              background: "#1d4ed8",
+              background: "#0b3c5d",
               color: "#fff",
               fontWeight: 800,
               fontSize: 14,
@@ -2373,7 +2374,7 @@ export default function Resultados({ ready = false }) {
                   style={{
                     fontSize: 16,
                     fontWeight: 700,
-                    color: "#1d4ed8",
+                    color: "#0b3c5d",
                     marginBottom: 14,
                   }}
                 >
@@ -2439,7 +2440,7 @@ export default function Resultados({ ready = false }) {
 
       <div
         style={{
-          background: "#0f172a",
+          background: "#0b3c5d",
           borderRadius: 20,
           padding: "22px 24px",
           border: "1px solid rgba(15, 23, 42, 0.2)",
@@ -2474,7 +2475,7 @@ export default function Resultados({ ready = false }) {
                     textAlign: "left",
                     fontSize: 14,
                     fontWeight: isActive ? 700 : 600,
-                    color: isActive ? "#ffffff" : "#cbd5f5",
+                    color: isActive ? "#ffffff" : "#c5d8e4",
                     padding: "6px 0",
                     borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
                     cursor: "pointer",
@@ -2494,7 +2495,7 @@ export default function Resultados({ ready = false }) {
               style={{
                 background: "#ffffff",
                 borderRadius: 20,
-                border: "1px solid rgba(37, 99, 235, 0.45)",
+                border: "1px solid rgba(21, 129, 173, 0.45)",
                 padding: "24px 22px",
                 display: "flex",
                 flexDirection: "column",
@@ -2528,7 +2529,7 @@ export default function Resultados({ ready = false }) {
                       style={{
                         width: "100%",
                         padding: "12px 16px",
-                        background: isExpanded ? "#e0e7ff" : "#dbeafe",
+                        background: isExpanded ? "#e0e7ff" : "#e3f2f9",
                         border: "none",
                         borderBottom: "1px solid rgba(148, 163, 184, 0.35)",
                         display: "flex",
@@ -2536,7 +2537,7 @@ export default function Resultados({ ready = false }) {
                         justifyContent: "space-between",
                         fontSize: 16,
                         fontWeight: 700,
-                        color: "#1d4ed8",
+                        color: "#0b3c5d",
                         cursor: "pointer",
                       }}
                     >
@@ -2679,7 +2680,7 @@ export default function Resultados({ ready = false }) {
           ) : showAHPMatrix ? (
             <div
               style={{
-                background: "#0f172a",
+                background: "#0b3c5d",
                 borderRadius: 20,
                 border: "1px solid rgba(15, 23, 42, 0.2)",
                 padding: "24px 22px",
@@ -2699,13 +2700,13 @@ export default function Resultados({ ready = false }) {
                       flexWrap: "wrap",
                     }}
                   >
-                    <div style={{ minWidth: 160, fontSize: 13, color: "#dbeafe" }}>
+                    <div style={{ minWidth: 160, fontSize: 13, color: "#e3f2f9" }}>
                       λmax: {Number.isFinite(ahpResults.lambdaMax) ? ahpResults.lambdaMax.toFixed(3) : "-"}
                     </div>
-                    <div style={{ minWidth: 160, fontSize: 13, color: "#dbeafe" }}>
+                    <div style={{ minWidth: 160, fontSize: 13, color: "#e3f2f9" }}>
                       CI: {Number.isFinite(ahpResults.ci) ? ahpResults.ci.toFixed(3) : "-"}
                     </div>
-                    <div style={{ minWidth: 160, fontSize: 13, color: "#dbeafe" }}>
+                    <div style={{ minWidth: 160, fontSize: 13, color: "#e3f2f9" }}>
                       CR: {Number.isFinite(ahpResults.cr) ? formatPercent(ahpResults.cr) : "-"}
                     </div>
                   </div>
@@ -2847,7 +2848,7 @@ export default function Resultados({ ready = false }) {
                         borderRadius: 14,
                         padding: "12px",
                         background: "#e0f2ff",
-                        color: "#0b1e40",
+                        color: "#0b3c5d",
                         fontSize: 13,
                         lineHeight: 1.6,
                       }}
@@ -2873,7 +2874,7 @@ export default function Resultados({ ready = false }) {
           ) : showWLC ? (
             <div
               style={{
-                background: "#0f172a",
+                background: "#0b3c5d",
                 borderRadius: 20,
                 border: "1px solid rgba(15, 23, 42, 0.2)",
                 padding: "24px 22px",
@@ -2890,7 +2891,7 @@ export default function Resultados({ ready = false }) {
           ) : showPodio ? (
             <div
               style={{
-                background: "#0f172a",
+                background: "#0b3c5d",
                 borderRadius: 20,
                 border: "1px solid rgba(15, 23, 42, 0.2)",
                 padding: "24px 22px",
@@ -2949,7 +2950,7 @@ export default function Resultados({ ready = false }) {
                 padding: "12px 20px",
                 borderRadius: 14,
                 border: "none",
-                background: "#0f172a",
+                background: "#0b3c5d",
                 color: "#ffffff",
                 fontWeight: 700,
                 fontSize: 14,
@@ -2962,7 +2963,7 @@ export default function Resultados({ ready = false }) {
         </div>
         <div
           style={{
-            flex: "0 0 320px",
+            flex: "0 1 320px",
             minWidth: 260,
             borderRadius: 16,
             overflow: "hidden",
@@ -2974,7 +2975,7 @@ export default function Resultados({ ready = false }) {
           }}
         >
           <img
-            src="/images/Recarga_ejemplo.png"
+            src="./images/Recarga_ejemplo.png"
             alt="Visualización en construcción"
             style={{ width: "100%", height: "auto", objectFit: "cover", borderRadius: 12 }}
           />
