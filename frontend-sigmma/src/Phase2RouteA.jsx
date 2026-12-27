@@ -5,6 +5,7 @@ import { RouteBStagesFigure } from "./RouteBStagesFigure.jsx";
 import { TECH_GROUPS } from "./marTechniques";
 import { useCasesStore } from "./store/useCasesStore.js";
 import { SCENARIO_INFO } from "./phase2Scenarios.js";
+import TablaPuntajes from "./TablaPuntajes.jsx";
 import RutaBPanel from "./rutaB/RutaBPanel.jsx";
 import { cuentaEnPromedio, repartirPesos, requisitosIncumplidos, textoSinDatos } from "./wlc.js";
 
@@ -361,293 +362,6 @@ function readCaseValue(caseData, moduleId, key) {
   return "";
 }
 
-function buildScenario1Overrides(caseData) {
-  if (!caseData) return new Map();
-  const overrides = new Map();
-  const setOverride = (id, scoreByGroup, { round = false, floor = false } = {}) => {
-    if (!scoreByGroup) return;
-    const avg = (scoreByGroup.G1 + scoreByGroup.G2 + scoreByGroup.G3) / 3;
-    let score04 = avg;
-    if (round) score04 = Math.round(avg);
-    else if (floor) score04 = Math.floor(avg);
-    overrides.set(id, { scoreByGroup, score04 });
-  };
-
-  const v8Token = normalizeToken(readCaseValue(caseData, "hidraulico", "Tipo_unidad"));
-  if (v8Token.includes("libre")) {
-    setOverride("V8", { G1: 4, G2: 3, G3: 4 }, { round: true });
-  } else if (v8Token.includes("confinado") || v8Token.includes("semiconfinado")) {
-    setOverride("V8", { G1: 2, G2: 4, G3: 2 }, { round: true });
-  }
-
-  const v14Token = normalizeToken(readCaseValue(caseData, "fuente", "tipo_de_fuente"));
-  if (v14Token.includes("superficial")) {
-    setOverride("V14", { G1: 4, G2: 3, G3: 3 }, { floor: true });
-  } else if (v14Token.includes("escorrentia") && v14Token.includes("estacional")) {
-    setOverride("V14", { G1: 2, G2: 3, G3: 4 }, { floor: true });
-  } else if (v14Token.includes("residual")) {
-    setOverride("V14", { G1: 1, G2: 4, G3: 4 }, { floor: true });
-  } else if (v14Token.includes("subterranea")) {
-    setOverride("V14", { G1: 0, G2: 3, G3: 2 }, { floor: true });
-  } else if (v14Token) {
-    setOverride("V14", { G1: 4, G2: 4, G3: 4 }, { floor: true });
-  }
-
-  const v15Token = normalizeToken(readCaseValue(caseData, "fuente", "categoria_calidad_mar"));
-  if (v15Token.includes("no apta") || v15Token.includes("no evaluada")) {
-    setOverride("V15", { G1: 0, G2: 0, G3: 0 }, { floor: true });
-  } else if (v15Token.includes("apta con") || v15Token.includes("pretratamiento") || v15Token.includes("con tratamiento")) {
-    setOverride("V15", { G1: 3, G2: 3, G3: 4 }, { floor: true });
-  } else if (v15Token.includes("apta")) {
-    setOverride("V15", { G1: 4, G2: 4, G3: 3 }, { floor: true });
-  }
-
-  const v16Token = normalizeToken(readCaseValue(caseData, "fuente", "cumple_norma_para_uso"));
-  if (v16Token.includes("no evaluado")) {
-    setOverride("V16", { G1: 0, G2: 0, G3: 0 }, { floor: true });
-  } else if (v16Token.includes("parcial")) {
-    setOverride("V16", { G1: 2, G2: 1, G3: 2 }, { floor: true });
-  } else if (v16Token.includes("si")) {
-    setOverride("V16", { G1: 4, G2: 4, G3: 4 }, { floor: true });
-  } else if (v16Token.includes("no")) {
-    setOverride("V16", { G1: 0, G2: 0, G3: 0 }, { floor: true });
-  }
-
-  const v23Token = normalizeToken(readCaseValue(caseData, "comunidad", "uso_final_del_agua"));
-  if (v23Token.includes("domestico")) {
-    setOverride("V23", { G1: 4, G2: 3, G3: 2 });
-  } else if (v23Token.includes("industrial")) {
-    setOverride("V23", { G1: 2, G2: 4, G3: 3 });
-  } else if (v23Token.includes("ambiental")) {
-    setOverride("V23", { G1: 3, G2: 2, G3: 4 });
-  } else if (v23Token.includes("agricola")) {
-    setOverride("V23", { G1: 3, G2: 3, G3: 4 });
-  } else if (v23Token.includes("mixto")) {
-    setOverride("V23", { G1: 4, G2: 3, G3: 4 });
-  }
-
-  if (v23Token) {
-    setOverride("V22", { G1: 4, G2: 4, G3: 4 });
-  }
-
-  
-  if (v14Token.includes("superficial")) {
-    const v36Token = normalizeToken(readCaseValue(caseData, "fuente", "tipo_fuente_superficial"));
-    if (v36Token.includes("rio ganador") || (v36Token.includes("rio") && v36Token.includes("permanente"))) {
-      setOverride("V36", { G1: 4, G2: 3, G3: 3 });
-    } else if (v36Token.includes("estacional")) {
-      setOverride("V36", { G1: 2, G2: 3, G3: 4 });
-    } else if (v36Token.includes("efimero")) {
-      setOverride("V36", { G1: 0, G2: 3, G3: 3 });
-    } else if (v36Token.includes("lago") || v36Token.includes("embalse")) {
-      setOverride("V36", { G1: 3, G2: 3, G3: 3 });
-    }
-
-    const v37Token = normalizeToken(readCaseValue(caseData, "fuente", "conexion_hidraulica"));
-    if (v37Token.includes("ganador")) {
-      setOverride("V37", { G1: 4, G2: 3, G3: 3 });
-    } else if (v37Token.includes("perdedor")) {
-      setOverride("V37", { G1: 2, G2: 2, G3: 2 });
-    } else if (v37Token.includes("sin")) {
-      setOverride("V37", { G1: 0, G2: 3, G3: 1 });
-    }
-  }return overrides;
-}
-
-
-function buildScenario2Overrides(caseData, scoreById) {
-  if (!caseData || !scoreById) return new Map();
-  const overrides = new Map();
-  const setOverride = (id, scoreByGroup) => {
-    if (!scoreByGroup) return;
-    const score04 = (scoreByGroup.G1 + scoreByGroup.G2 + scoreByGroup.G3) / 3;
-    overrides.set(id, { scoreByGroup, score04 });
-  };
-  const getInputValue = (id, key) => {
-    const vInfo = scoreById.get(id);
-    const inputs = Array.isArray(vInfo?.inputs) ? vInfo.inputs : [];
-    return inputs.find((inp) => inp?.key === key)?.value ?? "";
-  };
-  const getEvidence = (id) => {
-    const isPresent = (value) => {
-      if (value === null || value === undefined) return false;
-      const s = String(value).trim();
-      if (!s) return false;
-      if (s === "No_reportado" || s === "No reportado") return false;
-      return true;
-    };
-    if (id === "V3") {
-      const keys = ["nombre_unidad_geologica", "descripcion_unidad_geologica", "profundidad_unidad_geologica_m", "escala_mapa_geologico"];
-      const inputsPresent = keys.filter((key) => isPresent(readCaseValue(caseData, "geologico", key))).length;
-      const vInfo = scoreById.get(id);
-      const maps = Array.isArray(vInfo?.maps) ? vInfo.maps : [];
-      const mapsPresent = maps.filter((mp) => mp && mp.hasFile).length;
-      return { present: inputsPresent + (mapsPresent > 0 ? 1 : 0), total: 5 };
-    }
-    const vInfo = scoreById.get(id);
-    const inputs = Array.isArray(vInfo?.inputs) ? vInfo.inputs : [];
-    const maps = Array.isArray(vInfo?.maps) ? vInfo.maps : [];
-    const inputsPresent = inputs.filter((inp) => !inp?.missing).length;
-    const mapsPresent = maps.filter((mp) => mp && mp.hasFile).length;
-    const groupedMapsPresent =
-      id === "V4"
-        ? mapsPresent > 0
-          ? 1
-          : 0
-        : id === "V5"
-        ? maps.length && mapsPresent === maps.length
-          ? 1
-          : 0
-        : mapsPresent;
-    const total = id === "V4" || id === "V5" ? inputs.length + (maps.length ? 1 : 0) : inputs.length + maps.length;
-    const present = id === "V4" || id === "V5" ? inputsPresent + groupedMapsPresent : inputsPresent + mapsPresent;
-    return { present, total };
-  };
-
-  const fuenteToken = normalizeToken(readCaseValue(caseData, "fuente", "tipo_de_fuente"));
-  const isSuperficialSource = fuenteToken.includes("superficial");
-
-  const v2Token = normalizeToken(readCaseValue(caseData, "caracterizacion", "clasificacion_hidrogeologica_uhg"));
-  const v2Evidence = getEvidence("V2");
-  let v2EvidenceScore = 0;
-  if (v2Evidence.total > 0) {
-    if (v2Evidence.present === v2Evidence.total) v2EvidenceScore = 4;
-    else {
-      const ratio = v2Evidence.present / v2Evidence.total;
-      if (ratio >= 0.75) v2EvidenceScore = 3;
-      else if (ratio >= 0.5) v2EvidenceScore = 2;
-      else if (v2Evidence.present > 0) v2EvidenceScore = 1;
-    }
-  }
-  if (v2Token.includes("acuifero")) {
-    setOverride("V2", { G1: Math.min(4, v2EvidenceScore), G2: Math.min(4, v2EvidenceScore), G3: Math.min(4, v2EvidenceScore) });
-  } else if (v2Token.includes("acuitardo")) {
-    setOverride("V2", { G1: Math.min(1, v2EvidenceScore), G2: Math.min(3, v2EvidenceScore), G3: Math.min(2, v2EvidenceScore) });
-  } else if (v2Token.includes("acuicludo") || v2Token.includes("acuifugo")) {
-    setOverride("V2", { G1: 0, G2: 0, G3: 0 });
-  }
-
-  const v9StudyRaw =
-    readCaseValue(caseData, "volumen", "cap_infiltracion_zona_no_saturada") ||
-    getInputValue("V9", "cap_infiltracion_zona_no_saturada");
-  const v9CategoryRaw =
-    readCaseValue(caseData, "volumen", "cap_infiltracion_categoria") ||
-    getInputValue("V9", "cap_infiltracion_categoria");
-  const v9StudyToken = normalizeToken(v9StudyRaw);
-  const v9CategoryToken = normalizeToken(v9CategoryRaw);
-  if (v9StudyToken.includes("si")) {
-    if (v9CategoryToken.includes("muy alta")) {
-      setOverride("V9", { G1: 3, G2: 0, G3: 4 });
-    } else if (v9CategoryToken.includes("alta")) {
-      setOverride("V9", { G1: 4, G2: 1, G3: 4 });
-    } else if (v9CategoryToken.includes("media") || v9CategoryToken.includes("moderad")) {
-      setOverride("V9", { G1: 3, G2: 1, G3: 3 });
-    } else if (v9CategoryToken.includes("baja")) {
-      setOverride("V9", { G1: 2, G2: 1, G3: 1 });
-    } else if (v9CategoryToken.includes("no evaluado") || v9CategoryToken.includes("no evaluada")) {
-      setOverride("V9", { G1: 0, G2: 0, G3: 0 });
-    }
-  } else if (v9StudyToken.includes("no")) {
-    setOverride("V9", { G1: 0, G2: 0, G3: 0 });
-  }
-
-  const v3Evidence = getEvidence("V3");
-  if (v3Evidence.present >= 5) setOverride("V3", { G1: 4, G2: 4, G3: 3 });
-  else if (v3Evidence.present >= 2) setOverride("V3", { G1: 3, G2: 3, G3: 2 });
-  else if (v3Evidence.present >= 1) setOverride("V3", { G1: 1, G2: 1, G3: 1 });
-
-  const v5Evidence = getEvidence("V5");
-  let v5Base = null;
-  if (v5Evidence.present >= 6) v5Base = { G1: 4, G2: 4, G3: 4 };
-  else if (v5Evidence.present >= 2) v5Base = { G1: 3, G2: 3, G3: 3 };
-  else if (v5Evidence.present >= 1) v5Base = { G1: 1, G2: 1, G3: 1 };
-  const poroToken = normalizeToken(
-    readCaseValue(caseData, "hidraulico", "porosidad") ||
-      readCaseValue(caseData, "caracterizacion", "porosidad")
-  );
-  const permToken = normalizeToken(
-    readCaseValue(caseData, "hidraulico", "permeabilidad") ||
-      readCaseValue(caseData, "caracterizacion", "permeabilidad")
-  );
-  const poroMap = {
-    "muy alta (>50%)": { G1: 2, G2: 3, G3: 3 },
-    "alta (30-50%)": { G1: 3, G2: 4, G3: 4 },
-    "regular (10-30%)": { G1: 3, G2: 3, G3: 3 },
-    "mala (0-10%)": { G1: 2, G2: 2, G3: 1 },
-  };
-  const permMap = {
-    "muy alta (100<k)": { G1: 4, G2: 3, G3: 4 },
-    "alta (10<k<100)": { G1: 4, G2: 4, G3: 4 },
-    "media (1<k<10)": { G1: 3, G2: 3, G3: 3 },
-    "baja (0.01<k<1)": { G1: 1, G2: 1, G3: 1 },
-    "baja a muy baja (10^-2<k<1)": { G1: 1, G2: 1, G3: 1 },
-  };
-  const poroScore = poroMap[Object.keys(poroMap).find((k) => normalizeToken(k) === poroToken)];
-  const permScore = permMap[Object.keys(permMap).find((k) => normalizeToken(k) === permToken)];
-  if (permScore) {
-    setOverride("V11", permScore);
-  }
-  if (poroScore) {
-    setOverride("V12", poroScore);
-  }
-  if (poroScore || permScore) {
-    const combined = poroScore && permScore
-      ? {
-          G1: Math.min(poroScore.G1, permScore.G1),
-          G2: Math.min(poroScore.G2, permScore.G2),
-          G3: Math.min(poroScore.G3, permScore.G3),
-        }
-      : poroScore || permScore;
-    const capped = v5Base
-      ? {
-          G1: Math.min(v5Base.G1, combined.G1),
-          G2: Math.min(v5Base.G2, combined.G2),
-          G3: Math.min(v5Base.G3, combined.G3),
-        }
-      : combined;
-    setOverride("V5", capped);
-  } else if (v5Base) {
-    setOverride("V5", v5Base);
-  }
-
-  const v4Evidence = getEvidence("V4");
-  if (v4Evidence.present >= 3) {
-    setOverride("V4", { G1: 4, G2: isSuperficialSource ? 3 : 2, G3: 4 });
-  } else if (v4Evidence.present >= 2) {
-    setOverride("V4", { G1: 3, G2: 2, G3: 3 });
-  } else if (v4Evidence.present >= 1) {
-    setOverride("V4", { G1: 1, G2: 1, G3: 1 });
-  }
-
-  const v6Evidence = getEvidence("V6");
-  if (v6Evidence.present >= 12) setOverride("V6", { G1: 4, G2: 4, G3: 3 });
-  else if (v6Evidence.present >= 9) setOverride("V6", { G1: 3, G2: 2, G3: 2 });
-  else if (v6Evidence.present >= 2) setOverride("V6", { G1: 1, G2: 1, G3: 1 });
-
-  if (isSuperficialSource) {
-    const v36Token = normalizeToken(readCaseValue(caseData, "fuente", "tipo_fuente_superficial"));
-    if (v36Token.includes("rio ganador") || (v36Token.includes("rio") && v36Token.includes("permanente"))) {
-      setOverride("V36", { G1: 4, G2: 3, G3: 3 });
-    } else if (v36Token.includes("estacional")) {
-      setOverride("V36", { G1: 2, G2: 3, G3: 4 });
-    } else if (v36Token.includes("efimero")) {
-      setOverride("V36", { G1: 0, G2: 3, G3: 3 });
-    } else if (v36Token.includes("lago") || v36Token.includes("embalse")) {
-      setOverride("V36", { G1: 3, G2: 3, G3: 3 });
-    }
-
-    const v37Token = normalizeToken(readCaseValue(caseData, "fuente", "conexion_hidraulica"));
-    if (v37Token.includes("ganador")) {
-      setOverride("V37", { G1: 4, G2: 3, G3: 3 });
-    } else if (v37Token.includes("perdedor")) {
-      setOverride("V37", { G1: 2, G2: 2, G3: 2 });
-    } else if (v37Token.includes("sin")) {
-      setOverride("V37", { G1: 0, G2: 3, G3: 1 });
-    }
-  }
-
-  return overrides;
-}
 function adaptLegacyCaseToCaseData(legacyCase, activeCaseId) {
   const now = new Date().toISOString();
   const isEmptyValue = (v) => {
@@ -1148,69 +862,6 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
     () => Array.from(new Set([...scenario1RequiredIds, ...phase2RequiredIds])),
     [phase2RequiredIds, scenario1RequiredIds]
   );
-  const manualScenario1Ids = React.useMemo(
-    () => [
-      "V1",
-      "V2",
-      "V3",
-      "V4",
-      "V5",
-      "V6",
-      "V7",
-      "V8",
-      "V9",
-      "V11",
-      "V12",
-      "V13",
-      "V14",
-      "V15",
-      "V16",
-      "V17",
-      "V18",
-      "V36",
-      "V37",
-      "V19",
-      "V20",
-      "V21",
-      "V22",
-      "V23",
-      "V24",
-      "V25",
-      "V26",
-      "V28",
-      "V29",
-      "V32",
-      "V33",
-      "V34",
-      "V35",
-    ],
-    []
-  );
-  const manualScenario2Ids = React.useMemo(
-    () => [
-      "V2",
-      "V3",
-      "V4",
-      "V5",
-      "V6",
-      "V7",
-      "V8",
-      "V9",
-      "V11",
-      "V12",
-      "V13",
-      "V14",
-      "V15",
-      "V16",
-      "V17",
-      "V18",
-      "V22",
-      "V23",
-      "V36",
-      "V37",
-    ],
-    []
-  );
   const manualLockedIds = React.useMemo(() => new Set(["V11", "V12"]), []);
 
     const manualLockedIfCompleteIds = React.useMemo(
@@ -1338,27 +989,14 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
   const isScenario2Active = React.useMemo(() => scenario2Ready && !fullReady, [scenario2Ready, fullReady]);
   const isScenario1BlockedVar = React.useCallback(
     (id) => {
-      if (activeStage >= 3) return false;
       if (isScenario1Active) return !scenario1RequiredIds.includes(id);
       if (isScenario2Active) return !scenario2RequiredIds.includes(id);
       return false;
     },
-    [activeStage, isScenario1Active, isScenario2Active, scenario1RequiredIds, scenario2RequiredIds]
+    [isScenario1Active, isScenario2Active, scenario1RequiredIds, scenario2RequiredIds]
   );
-  const scoreById = React.useMemo(() => {
-    if (!caseData) return baseScoreById;
-    let overrides = null;
-    if (isScenario1Active) overrides = buildScenario1Overrides(caseData);
-    else if (isScenario2Active) overrides = buildScenario2Overrides(caseData, baseScoreById);
-    if (!overrides || !overrides.size) return baseScoreById;
-    const next = new Map(baseScoreById);
-    for (const [id, patch] of overrides.entries()) {
-      const current = baseScoreById.get(id);
-      if (!current) continue;
-      next.set(id, { ...current, ...patch });
-    }
-    return next;
-  }, [baseScoreById, caseData, isScenario1Active, isScenario2Active]);
+  // Los tres escenarios usan la misma tabla de puntajes (catalog.js); solo cambia cuántas variables se evalúan
+  const scoreById = baseScoreById;
   const serializedScoreById = React.useMemo(() => {
     const out = {};
     scoreById.forEach((value, id) => {
@@ -1620,6 +1258,13 @@ export default function Phase2RouteA({ activeRoute = "A", onSelectRoute, onGoPha
       if (Number.isFinite(custom)) return custom;
       return Number.isFinite(fallback) ? Number(fallback) : fallback;
     }, [getOverrideGroupScore, isScenario1BlockedVar]);
+
+  const textoPuntajeAplicado = (varId, puntajes) =>
+    isScenario1BlockedVar(varId)
+      ? "Esta variable no se usa en el escenario 1."
+      : `Puntaje aplicado: ${["G1", "G2", "G3"]
+          .map((g) => `${g} = ${formatScore(getEffectiveGroupScore(varId, g, puntajes?.[g]))}`)
+          .join(", ")}`;
 
   const c2VarIds = React.useMemo(
     () => ["V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V11", "V12", "V24", "V25"],
@@ -3384,9 +3029,9 @@ const renderScoreControl = (item) => {
             Esta ruta constituye el marco metodológico para transformar la evidencia técnica de un caso en criterios comparables que determinen la idoneidad de los grupos de Recarga Gestionada. El proceso se desarrolla en dos dimensiones integradas: (1) <strong>Estructura Jerárquica:</strong> Organiza la toma de decisiones en tres niveles descendentes que son criterios generales (C1-C5), variables específicas (V1-V35) e integración por grupos (G1, G2 Y G3). y (2) <strong>Flujo Operativo:</strong> Avanza a trav&eacute;s de tres etapas consecutivas (Figura 6), desde la consolidaci&oacute;n de insumos hasta el an&aacute;lisis de robustez.
           </p>
           <div style={{ textAlign: "center" }}>
-            <div style={{ marginTop: 8, display: "grid", justifyItems: "center", gap: 8 }}>
-              <div style={{ display: "flex", alignItems: "flex-end", gap: 14 }}>
-                <div style={{ width: 560 }} />
+            <div style={{ marginTop: 8, display: "grid", justifyItems: "center", gap: 8, gridTemplateColumns: "minmax(0, 1fr)" }}>
+              <div style={{ display: "flex", alignItems: "flex-end", gap: 14, minWidth: 0, maxWidth: "100%" }}>
+                <div style={{ width: 560, maxWidth: "100%" }} />
               </div>
               {[
                 {
@@ -5049,86 +4694,9 @@ const renderScoreControl = (item) => {
                 <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
                   Valor actual: {v24Value || "-"} {v24HasManual ? `| Ajuste manual: ${formatScore(v24ManualValue)}` : ""}
                 </div>
-                <div style={{ marginTop: 10 }}>
-                  <div style={{ fontWeight: 600 }}>G1 (Intervención de cauces)</div>
-                  <div style={{ marginTop: 4, fontSize: 13, opacity: 0.85 }}>
-                    Valor actual: {v24Value || "-"} ? Score(V24)<sup>G1</sup> = {formatScore(getEffectiveGroupScore("V24", "G1", v24ScoreByGroup.G1))}
-                  </div>
-                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 6, tableLayout: "fixed" }}>
-                    <thead>
-                      <tr>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G1</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Llanura / Valle</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Condiciones favorables.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Colina o meseta / Montaña</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>0</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Baja idoneidad para G1.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div style={{ marginTop: 12 }}>
-                  <div style={{ fontWeight: 600 }}>G2 (Recarga por pozos)</div>
-                  <div style={{ marginTop: 4, fontSize: 13, opacity: 0.85 }}>
-                    Valor actual: {v24Value || "-"} ? Score(V24)<sup>G2</sup> = {formatScore(getEffectiveGroupScore("V24", "G2", v24ScoreByGroup.G2))}
-                  </div>
-                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 6, tableLayout: "fixed" }}>
-                    <thead>
-                      <tr>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G2</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Llanura / Valle</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Condiciones favorables.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Colina o meseta / Montaña</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>3</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Favorabilidad media.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div style={{ marginTop: 12 }}>
-                  <div style={{ fontWeight: 600 }}>G3 (Infiltración superficial)</div>
-                  <div style={{ marginTop: 4, fontSize: 13, opacity: 0.85 }}>
-                    Valor actual: {v24Value || "-"} ? Score(V24)<sup>G3</sup> = {formatScore(getEffectiveGroupScore("V24", "G3", v24ScoreByGroup.G3))}
-                  </div>
-                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 6, tableLayout: "fixed" }}>
-                    <thead>
-                      <tr>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G3</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Llanura / Valle</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Condiciones favorables.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Colina o meseta / Montaña</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>0</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Baja idoneidad para G3.</td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <TablaPuntajes id="V24" />
+                <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
+                  {textoPuntajeAplicado("V24", v24ScoreByGroup)}
                 </div>
               </details>
               <details style={{ background: "#fff", border: "1px solid rgba(0,0,0,.08)", borderRadius: 12, padding: 10, marginBottom: 10 }}>
@@ -5138,116 +4706,9 @@ const renderScoreControl = (item) => {
                 <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
                   Valor actual: {v25Value || "-"} {v25HasManual ? `| Ajuste manual: ${formatScore(v25ManualValue)}` : ""}
                 </div>
-                <div style={{ marginTop: 10 }}>
-                  <div style={{ fontWeight: 600 }}>G1 (Intervención de cauces)</div>
-                  <div style={{ marginTop: 4, fontSize: 13, opacity: 0.85 }}>
-                    Valor actual: {v25Value || "-"} ? Score(V25)<sup>G1</sup> = {formatScore(getEffectiveGroupScore("V25", "G1", v25ScoreByGroup.G1))}
-                  </div>
-                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 6, tableLayout: "fixed" }}>
-                    <thead>
-                      <tr>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G1</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>árido o semiárido (seco)</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>3</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Favorable para el grupo.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Cálido (seco)</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>3</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Favorable para el grupo.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Húmedo-semihúmedo (Templado)</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Condiciones favorables para la recarga.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Tropical</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>3</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Favorabilidad media.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div style={{ marginTop: 12 }}>
-                  <div style={{ fontWeight: 600 }}>G2 (Recarga por pozos)</div>
-                  <div style={{ marginTop: 4, fontSize: 13, opacity: 0.85 }}>
-                    Valor actual: {v25Value || "-"} ? Score(V25)<sup>G2</sup> = {formatScore(getEffectiveGroupScore("V25", "G2", v25ScoreByGroup.G2))}
-                  </div>
-                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 6, tableLayout: "fixed" }}>
-                    <thead>
-                      <tr>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G2</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>árido o semiárido (seco)</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No condiciona la recarga por pozos.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Cálido (seco)</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No condiciona la recarga por pozos.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Húmedo-semihúmedo (Templado)</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No condiciona la recarga por pozos.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Tropical</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No condiciona la recarga por pozos.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div style={{ marginTop: 12 }}>
-                  <div style={{ fontWeight: 600 }}>G3 (Infiltración superficial)</div>
-                  <div style={{ marginTop: 4, fontSize: 13, opacity: 0.85 }}>
-                    Valor actual: {v25Value || "-"} ? Score(V25)<sup>G3</sup> = {formatScore(getEffectiveGroupScore("V25", "G3", v25ScoreByGroup.G3))}
-                  </div>
-                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 6, tableLayout: "fixed" }}>
-                    <thead>
-                      <tr>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G3</th>
-                        <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>árido o semiárido (seco)</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>3</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Favorable para el grupo.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Cálido (seco)</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>3</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Favorable para el grupo.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Húmedo-semihúmedo (Templado)</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Condiciones favorables para infiltración.</td>
-                      </tr>
-                      <tr>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Tropical</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>3</td>
-                        <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Favorabilidad media.</td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <TablaPuntajes id="V25" />
+                <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
+                  {textoPuntajeAplicado("V25", v25ScoreByGroup)}
                 </div>
               </details>
               {/* V8 movido arriba para respetar el orden */}
@@ -5696,119 +5157,9 @@ const renderScoreControl = (item) => {
                           <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
                             Valor actual: {rawValue || "-"}
                           </div>
-                          <div style={{ marginTop: 10 }}>
-                            <div style={{ fontWeight: 600 }}>G1 (Intervencin de cauces)</div>
-                            <div style={{ marginTop: 4, fontSize: 13, opacity: 0.85 }}>
-                              Valor actual: {rawValue || "-"} ? Score(V14)<sup>G1</sup> ={" "}
-                              {formatScore(getEffectiveGroupScore("V14", "G1", scoreByGroup.G1))}
-                            </div>
-                            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 6, tableLayout: "fixed" }}>
-                              <thead>
-                                <tr>
-                                  <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                                  <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G1</th>
-                                  <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Superficial</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                                </tr>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Escorrentia estacional</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>0</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No aporta idoneidad.</td>
-                                </tr>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Agua residual / residual tratada</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>0</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No aporta idoneidad.</td>
-                                </tr>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Subterranea u otra</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>0</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No aporta idoneidad.</td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </div>
-                          <div style={{ marginTop: 12 }}>
-                            <div style={{ fontWeight: 600 }}>G2 (Recarga por pozos)</div>
-                            <div style={{ marginTop: 4, fontSize: 13, opacity: 0.85 }}>
-                              Valor actual: {rawValue || "-"} ? Score(V14)<sup>G2</sup> ={" "}
-                              {formatScore(getEffectiveGroupScore("V14", "G2", scoreByGroup.G2))}
-                            </div>
-                            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 6, tableLayout: "fixed" }}>
-                              <thead>
-                                <tr>
-                                  <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                                  <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G2</th>
-                                  <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Superficial</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                                </tr>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Escorrentia estacional</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>2</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Requiere almacenamiento previo.</td>
-                                </tr>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Agua residual / residual tratada</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                                </tr>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Subterranea u otra</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </div>
-                          <div style={{ marginTop: 12 }}>
-                            <div style={{ fontWeight: 600 }}>G3 (Infiltración superficial)</div>
-                            <div style={{ marginTop: 4, fontSize: 13, opacity: 0.85 }}>
-                              Valor actual: {rawValue || "-"} ? Score(V14)<sup>G3</sup> ={" "}
-                              {formatScore(getEffectiveGroupScore("V14", "G3", scoreByGroup.G3))}
-                            </div>
-                            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 6, tableLayout: "fixed" }}>
-                              <thead>
-                                <tr>
-                                  <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                                  <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G3</th>
-                                  <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Superficial</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                                </tr>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Escorrentia estacional</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                                </tr>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Agua residual / residual tratada</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>3</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Favorabilidad buena.</td>
-                                </tr>
-                                <tr>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Subterranea u otra</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>0</td>
-                                  <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No aporta idoneidad.</td>
-                                </tr>
-                              </tbody>
-                            </table>
+                          <TablaPuntajes id="V14" />
+                          <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
+                            {textoPuntajeAplicado("V14", scoreByGroup)}
                           </div>
                         </details>
                       );
@@ -6871,46 +6222,9 @@ const renderScoreControl = (item) => {
                           <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
                             Valor actual: {rawValue || "-"}
                           </div>
-                          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 8, tableLayout: "fixed" }}>
-                            <thead>
-                              <tr>
-                                <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                                <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G</th>
-                                <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Doméstico</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Industrial</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Ambiental</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Agrícola</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Mixto</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                            </tbody>
-                          </table>
+                          <TablaPuntajes id="V23" />
                           <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
-                            Score({row.id})<sup>G</sup> aplicado (G1/G2/G3): {formatScore(getEffectiveGroupScore(row.id, "G1", scoreByGroup.G1))} ?{" "}
-                            {formatScore(getEffectiveGroupScore(row.id, "G2", scoreByGroup.G2))} ?{" "}
-                            {formatScore(getEffectiveGroupScore(row.id, "G3", scoreByGroup.G3))}
+                            {textoPuntajeAplicado(row.id, scoreByGroup)}
                           </div>
                         </details>
                       );
@@ -6933,46 +6247,9 @@ const renderScoreControl = (item) => {
                           <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
                             Valor actual: {rawValue || "-"}
                           </div>
-                          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 8, tableLayout: "fixed" }}>
-                            <thead>
-                              <tr>
-                                <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                                <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G</th>
-                                <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Urbano</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Rural</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Mixto</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>NA</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>0</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No aporta idoneidad.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No evaluado</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>0</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No aporta idoneidad.</td>
-                              </tr>
-                            </tbody>
-                          </table>
+                          <TablaPuntajes id="V34" />
                           <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
-                            Score({row.id})<sup>G</sup> aplicado (G1/G2/G3): {formatScore(getEffectiveGroupScore(row.id, "G1", scoreByGroup.G1))} ?{" "}
-                            {formatScore(getEffectiveGroupScore(row.id, "G2", scoreByGroup.G2))} ?{" "}
-                            {formatScore(getEffectiveGroupScore(row.id, "G3", scoreByGroup.G3))}
+                            {textoPuntajeAplicado(row.id, scoreByGroup)}
                           </div>
                         </details>
                       );
@@ -6995,41 +6272,9 @@ const renderScoreControl = (item) => {
                           <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
                             Valor actual: {rawValue || "-"}
                           </div>
-                          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, marginTop: 8, tableLayout: "fixed" }}>
-                            <thead>
-                              <tr>
-                                <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "45%" }}>Tipo</th>
-                                <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "15%" }}>Score^G</th>
-                                <th style={{ textAlign: "left", padding: 10, borderBottom: "1px solid rgba(0,0,0,.14)", width: "40%" }}>Justificación</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Beneficio directo</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Beneficio indirecto</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Potencial beneficiario</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>4</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>Alta idoneidad para el grupo.</td>
-                              </tr>
-                              <tr>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No evaluado</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>0</td>
-                                <td style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,.08)" }}>No aporta idoneidad.</td>
-                              </tr>
-                            </tbody>
-                          </table>
+                          <TablaPuntajes id="V35" />
                           <div style={{ marginTop: 8, fontSize: 13, opacity: 0.85 }}>
-                            Score({row.id})<sup>G</sup> aplicado (G1/G2/G3): {formatScore(getEffectiveGroupScore(row.id, "G1", scoreByGroup.G1))} ?{" "}
-                            {formatScore(getEffectiveGroupScore(row.id, "G2", scoreByGroup.G2))} ?{" "}
-                            {formatScore(getEffectiveGroupScore(row.id, "G3", scoreByGroup.G3))}
+                            {textoPuntajeAplicado(row.id, scoreByGroup)}
                           </div>
                         </details>
                       );
@@ -8079,7 +7324,7 @@ const renderScoreControl = (item) => {
           </div>
           </div>
           <div style={{ marginTop: 12, height: 1, background: "rgba(0,0,0,0.1)" }} />
-          <div style={{ marginTop: 14, display: "grid", gap: 14 }}>
+          <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 14 }}>
           <div>
             <div style={{ fontWeight: 800, fontSize: 16, marginBottom: 6 }}>Pesos (prioridades)</div>
             <div style={{ overflowX: "auto" }}>
@@ -8335,7 +7580,7 @@ const renderScoreControl = (item) => {
                             key={row.id}
                             style={{
                               flex: 1,
-                              minWidth: 60,
+                              minWidth: 0,
                               height: "100%",
                               display: "flex",
                               flexDirection: "column",
@@ -8374,7 +7619,7 @@ const renderScoreControl = (item) => {
                       {pairwiseWeightRows.map((row) => (
                         <div
                           key={`label-${row.id}`}
-                          style={{ flex: 1, minWidth: 60, fontSize: 11, textAlign: "center" }}
+                          style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", fontSize: 11, textAlign: "center" }}
                         >
                           {row.label}
                         </div>

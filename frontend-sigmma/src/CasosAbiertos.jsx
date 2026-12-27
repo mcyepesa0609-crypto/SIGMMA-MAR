@@ -122,8 +122,8 @@ function Literatura() {
     <div className="rb-panel">
       <h3>Casos documentados en la literatura</h3>
       <p>
-        {base.casos.length} casos reunidos en la revisión bibliográfica de la tesis. Son los mismos con los que aprendió la Ruta B. Todavía no se
-        incluye la referencia de cada caso.
+        {base.casos.length} casos reunidos en la revisión bibliográfica de la tesis. Son los mismos con los que aprendió la Ruta B. Más abajo están las
+        referencias de donde salieron, por técnica.
       </p>
       <div className="ca-filtros">
         <label>
@@ -175,6 +175,47 @@ function Literatura() {
           <button type="button" disabled={pagina + 1 >= paginas} onClick={() => setPagina(pagina + 1)}>Siguiente</button>
         </div>
       ) : null}
+    </div>
+  );
+}
+
+function Referencias() {
+  const [tecnicas, setTecnicas] = useState([]);
+
+  useEffect(() => {
+    fetch("./casos/referencias.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+      .then(setTecnicas)
+      .catch(() => {});
+  }, []);
+
+  if (!tecnicas.length) return null;
+  const total = tecnicas.reduce((a, t) => a + t.casos, 0);
+  return (
+    <div className="rb-panel">
+      <h3>Referencias de los casos</h3>
+      <p>
+        La revisión de la tesis (Tabla 2) reunió {total} casos exitosos de MAR. De ellos se tomaron 42 por grupo, 126 en total, para la Ruta B.
+        Estas son las referencias de los {total} casos, organizadas por grupo y técnica. Aún no se indica cuál corresponde a cada número de caso.
+      </p>
+      {GRUPOS.map((g) => (
+        <React.Fragment key={g.id}>
+          <h4>{g.id}. {g.nombre}</h4>
+          {tecnicas.filter((t) => t.grupo === g.id).map((t) => (
+            <details key={t.tecnica} className="ca-referencias">
+              <summary>{t.tecnica} ({t.casos === 1 ? "1 caso" : `${t.casos} casos`})</summary>
+              <ul>
+                {t.citas.map(([cita, casos, completa]) => (
+                  <li key={cita}>
+                    {completa || `${cita} (la tesis no trae la referencia completa)`}
+                    {casos > 1 ? ` Aporta ${casos} casos.` : ""}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </React.Fragment>
+      ))}
     </div>
   );
 }
@@ -302,6 +343,7 @@ export default function CasosAbiertos({ casos, onAgregarCaso }) {
         Repositorio de casos de recarga gestionada de acuíferos. Cualquier persona puede consultarlos y descargarlos, y proponer casos nuevos.
       </p>
       <Literatura />
+      <Referencias />
       <Comunidad onAgregar={onAgregarCaso} />
       <Compartir casos={casos} onAgregar={onAgregarCaso} />
     </section>

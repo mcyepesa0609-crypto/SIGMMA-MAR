@@ -322,3 +322,18 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+.ca-referencias {
+  border-top: 1px solid #d5e3ea;
+  padding: 10px 0;
+}
+
+.ca-referencias summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ca-referencias li {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}

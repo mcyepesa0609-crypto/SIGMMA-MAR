@@ -157,7 +157,11 @@ const ROUTE_A_VARIABLES = Object.freeze([
     label: "Permeabilidad del acuifero",
     question: "Como es la permeabilidad?",
     criterionId: "C2",
-    inputs: [{ moduleId: "caracterizacion", key: "permeabilidad", kind: "select" }],
+    inputs: [
+      { moduleId: "caracterizacion", key: "permeabilidad", kind: "select" },
+      { moduleId: "hidraulico", key: "permeabilidad", kind: "select" },
+    ],
+    minInputsPresent: 1,
     scoring: {
       kind: "select",
       map: {
@@ -175,7 +179,11 @@ const ROUTE_A_VARIABLES = Object.freeze([
     label: "Porosidad efectiva",
     question: "Como es la porosidad?",
     criterionId: "C2",
-    inputs: [{ moduleId: "caracterizacion", key: "porosidad", kind: "select" }],
+    inputs: [
+      { moduleId: "caracterizacion", key: "porosidad", kind: "select" },
+      { moduleId: "hidraulico", key: "porosidad", kind: "select" },
+    ],
+    minInputsPresent: 1,
     scoring: {
       kind: "select",
       map: {
@@ -213,6 +221,7 @@ const ROUTE_A_VARIABLES = Object.freeze([
         "residual tratada": { G1: 0, G2: 4, G3: 4 },
         "subterranea u otra fuente": { G1: 0, G2: 4, G3: 0 },
         subterranea: { G1: 0, G2: 4, G3: 0 },
+        otra: { G1: 0, G2: 4, G3: 0 },
       },
       defaultScore: 0,
     },
@@ -424,6 +433,7 @@ const ROUTE_A_VARIABLES = Object.freeze([
         "arido o semiarido seco": { G1: 3, G2: 4, G3: 3 },
         "calido seco": { G1: 3, G2: 4, G3: 3 },
         "humedo-semihumedo templado": { G1: 4, G2: 3, G3: 4 },
+        "humedo semihumedo templado": { G1: 4, G2: 3, G3: 4 },
         tropical: { G1: 4, G2: 3, G3: 4 },
         "no evaluado": { G1: 0, G2: 0, G3: 0 },
       },

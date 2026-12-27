@@ -43,8 +43,12 @@ export function esCeroReal(variable, grupo) {
   return variable.id !== "V9" || valores.some((v) => /^muy alta/i.test(v));
 }
 
+// V33 queda aparte: que exista el pozo ya es un dato, aunque su estado no se haya evaluado.
+const sinEvaluar = (variable) =>
+  variable?.id !== "V33" && (variable?.inputs || []).some((i) => /^no evaluad/i.test(String(i?.value ?? "").trim()));
+
 export const cuentaEnPromedio = (puntaje, variable, grupo, esManual = false) =>
-  Number.isFinite(puntaje) && (puntaje !== 0 || esManual || esCeroReal(variable, grupo));
+  Number.isFinite(puntaje) && (esManual || (puntaje !== 0 ? !sinEvaluar(variable) : esCeroReal(variable, grupo)));
 
 // Requisitos que el promedio puede ocultar y que se avisan aparte.
 export function requisitosIncumplidos(caso) {
