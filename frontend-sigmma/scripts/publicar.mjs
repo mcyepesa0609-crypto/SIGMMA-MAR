@@ -6,7 +6,7 @@ const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const raiz = fileURLToPath(new URL("../../", import.meta.url));
 
 rmSync(`${raiz}assets`, { recursive: true, force: true });
-for (const nombre of ["index.html", "assets", "images", "vite.svg"]) {
+for (const nombre of ["index.html", "assets", "images", "casos", "vite.svg"]) {
   cpSync(`${dist}${nombre}`, `${raiz}${nombre}`, { recursive: true });
 }
 console.log("Listo: sube los cambios a GitHub para actualizar la página.");

@@ -4,10 +4,14 @@ import "./App.css";
 import { TECH_GROUPS } from "./marTechniques";
 import Phase2Intro from "./Phase2Intro.jsx";// ajusta la ruta según tu carpeta
 import { CATALOG, computeRouteAScores, MIN_REQUIRED } from "./catalog/catalog.js";
-import Phase2RouteA from "./Phase2RouteA.jsx";
 import Resultados from "./Resultados.jsx";
+import { exportarFicha } from "./rutaB/fichaRutaB.js";
 import { useCasesStore } from "./store/useCasesStore.js";
 import { validateMinimumScenario } from "./catalog/catalog.js";
+
+// Secciones que se descargan solo cuando se abren
+const Phase2RouteA = React.lazy(() => import("./Phase2RouteA.jsx"));
+const CasosAbiertos = React.lazy(() => import("./CasosAbiertos.jsx"));
 
 /* =========================================================
    MAPA DE ÍCONOS
@@ -771,14 +775,39 @@ function Landing({ onEnter }) {
    LAYOUT PRINCIPAL CON MENÚ LATERAL
 ========================================================= */
 function MainAppLayout({ onBackToLanding }) {
-  const [currentView, setCurrentView] = useState("home"); // home | metodo | resultados | dashboard
+  const [currentView, setCurrentView] = useState("home"); // home | metodo | resultados | dashboard | casos
   const [currentMetodoView, setCurrentMetodoView] = useState("insumos"); // insumos | ahp | rf
-  const { activeCaseId, activeCase } = useCasesStore();
+  const { cases, setCases, activeCaseId, activeCase } = useCasesStore();
   // Al cambiar de sección, empezar desde arriba
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [currentView]);
   const resultadosReady = Boolean(activeCase && activeCaseId && activeCaseId !== "nuevo");
+
+  // Agrega un caso abierto (de un archivo o de la lista pública) a los casos de este navegador.
+  // Se escribe en los dos almacenamientos porque el Resumen de casos lee sigmma_state_v1.
+  const agregarCaso = (caso) => {
+    const estado = loadSigmmaState({});
+    const todos = { ...estado.cases, ...cases };
+    const numero = Math.max(estado.nextId, deriveNextIdFromCases(todos));
+    const id = `MAR_${String(numero).padStart(3, "0")}`;
+    const nuevo = {
+      id,
+      nombre: caso.nombre,
+      usuario: "",
+      ubicacion: caso.ubicacion,
+      mapLayersByModule: {},
+      mapCustomLayersByModule: {},
+      mapUploads: {},
+      mapMeta: {},
+      ...caso.insumos,
+      phase2: { routeBRespuestas: caso.respuestasRutaB },
+    };
+    const siguientes = { ...todos, [id]: nuevo };
+    setCases(siguientes);
+    saveSigmmaState({ cases: siguientes, activeCaseId: estado.activeCaseId, nextId: numero + 1 });
+    alert(`"${caso.nombre}" quedó guardado en tus casos con el ID ${id}. Ábrelo desde Metodología.`);
+  };
 
   return (
     <div className="app-layout">
@@ -825,6 +854,15 @@ function MainAppLayout({ onBackToLanding }) {
               </svg>
             </span>
           </button>
+
+          <button className={currentView === "casos" ? "nav-btn active" : "nav-btn"} onClick={() => setCurrentView("casos")}>
+            <span className="nav-label">Casos abiertos</span>
+            <span className="nav-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+                <path d="M4 4h5v16H4V4zm6.5 0h4v16h-4V4zm5.4.6 3.8-1 3.3 15.4-3.8 1-3.3-15.4z" fill="currentColor" />
+              </svg>
+            </span>
+          </button>
         </nav>
 
         <div className="sidebar-footer">
@@ -839,6 +877,11 @@ function MainAppLayout({ onBackToLanding }) {
         {currentView === "metodo" && <Metodologia currentMetodoView={currentMetodoView} setCurrentMetodoView={setCurrentMetodoView} />}
         {currentView === "resultados" && <Resultados ready={resultadosReady} />}
         {currentView === "dashboard" && <Dashboard />}
+        {currentView === "casos" && (
+          <React.Suspense fallback={<p>Cargando los casos…</p>}>
+            <CasosAbiertos casos={cases} onAgregarCaso={agregarCaso} />
+          </React.Suspense>
+        )}
         {currentView !== "resultados" && (
           <div
             aria-hidden="true"
@@ -1008,7 +1051,7 @@ function Introduccion({ onGoToMetodo }) {
           </div>
 
           <div className="intro-image-placeholder intro-water-image-box">
-            <img src="./images/Fuente_De_Recarga.png" alt="Esquema de fuentes de agua para MAR" className="intro-image" onClick={() => setZoomedImage("./images/Fuente_De_Recarga.png")} />
+            <img src="./images/Fuente_De_Recarga.png" loading="lazy" width="1280" height="720" alt="Esquema de fuentes de agua para MAR" className="intro-image" onClick={() => setZoomedImage("./images/Fuente_De_Recarga.png")} />
             <p className="intro-image-caption">Figura 3. Fuentes de agua utilizadas en proyectos MAR. Fuente: elaboración propia.</p>
           </div>
         </div>
@@ -1167,7 +1210,7 @@ function Introduccion({ onGoToMetodo }) {
             <h3 className="concept-step-title">1. Objetivo y condiciones hidrogeológicas</h3>
             <p className="concept-step-text">La ruta inicia definiendo el objetivo y verificando la existencia de estudios básicos: caracterización del acuífero y modelos relevantes.</p>
             <button type="button" className="concept-image-button" onClick={() => setZoomedImage("./images/figura-6a-esquema-conceptual-de-seleccion_300.jpg")}>
-              <img src="./images/figura-6a-esquema-conceptual-de-seleccion_300.jpg" alt="Ruta de selección: objetivos y primeros estudios hidrogeológicos" className="intro-image concept-image" />
+              <img src="./images/figura-6a-esquema-conceptual-de-seleccion_300.jpg" loading="lazy" width="2200" height="1222" alt="Ruta de selección: objetivos y primeros estudios hidrogeológicos" className="intro-image concept-image" />
             </button>
             <p className="concept-caption">Figura 4a. Inicio de la ruta y evaluación inicial de las condiciones del acuífero. Fuente: elaboración propia.</p>
           </article>
@@ -1176,7 +1219,7 @@ function Introduccion({ onGoToMetodo }) {
             <h3 className="concept-step-title">2. Tipo de acuífero y propiedades clave</h3>
             <p className="concept-step-text">Se analiza si el acuífero es libre, semiconfinado o confinado y se evalúan parámetros clave para viabilidad de técnicas.</p>
             <button type="button" className="concept-image-button" onClick={() => setZoomedImage("./images/figura-6b-esquema-conceptual-de-seleccion_300.jpg")}>
-              <img src="./images/figura-6b-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación del tipo de acuífero, permeabilidad y porosidad" className="intro-image concept-image" />
+              <img src="./images/figura-6b-esquema-conceptual-de-seleccion_300.jpg" loading="lazy" width="2200" height="1222" alt="Evaluación del tipo de acuífero, permeabilidad y porosidad" className="intro-image concept-image" />
             </button>
             <p className="concept-caption">Figura 4b. Evaluación del tipo de acuífero, la permeabilidad y la porosidad. Fuente: elaboración propia.</p>
           </article>
@@ -1185,7 +1228,7 @@ function Introduccion({ onGoToMetodo }) {
             <h3 className="concept-step-title">3. Fuente de agua, calidad y capacidad</h3>
             <p className="concept-step-text">Se identifica la fuente, su calidad y compatibilidad normativa, y se contrasta volumen con almacenamiento.</p>
             <button type="button" className="concept-image-button" onClick={() => setZoomedImage("./images/figura-6c-esquema-conceptual-de-seleccion_300.jpg")}>
-              <img src="./images/figura-6c-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación de fuente, calidad del agua y capacidad de almacenamiento" className="intro-image concept-image" />
+              <img src="./images/figura-6c-esquema-conceptual-de-seleccion_300.jpg" loading="lazy" width="2200" height="1222" alt="Evaluación de fuente, calidad del agua y capacidad de almacenamiento" className="intro-image concept-image" />
             </button>
             <p className="concept-caption">Figura 4c. Evaluación de la fuente de agua, la calidad y la capacidad de almacenamiento. Fuente: elaboración propia.</p>
           </article>
@@ -1194,7 +1237,7 @@ function Introduccion({ onGoToMetodo }) {
             <h3 className="concept-step-title">4. Uso final, relieve y clima</h3>
             <p className="concept-step-text">Se define el uso final del agua y se caracterizan relieve y clima que condicionan operación e infraestructura.</p>
             <button type="button" className="concept-image-button" onClick={() => setZoomedImage("./images/figura-6d-esquema-conceptual-de-seleccion_300.jpg")}>
-              <img src="./images/figura-6d-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación del uso final del agua, relieve y clima" className="intro-image concept-image" />
+              <img src="./images/figura-6d-esquema-conceptual-de-seleccion_300.jpg" loading="lazy" width="2200" height="1222" alt="Evaluación del uso final del agua, relieve y clima" className="intro-image concept-image" />
             </button>
             <p className="concept-caption">Figura 4d. Evaluación del uso final del agua, relieve y clima. Fuente: elaboración propia.</p>
           </article>
@@ -1203,7 +1246,7 @@ function Introduccion({ onGoToMetodo }) {
             <h3 className="concept-step-title">5. Infraestructura y componente social</h3>
             <p className="concept-step-text">Se revisa infraestructura y contexto social para priorizar el grupo de técnicas a analizar.</p>
             <button type="button" className="concept-image-button" onClick={() => setZoomedImage("./images/figura-6e-esquema-conceptual-de-seleccion_300.jpg")}>
-              <img src="./images/figura-6e-esquema-conceptual-de-seleccion_300.jpg" alt="Evaluación de infraestructura y componente social" className="intro-image concept-image" />
+              <img src="./images/figura-6e-esquema-conceptual-de-seleccion_300.jpg" loading="lazy" width="2200" height="1222" alt="Evaluación de infraestructura y componente social" className="intro-image concept-image" />
             </button>
             <p className="concept-caption">Figura 4e. Integración de infraestructura y componente social para priorizar el grupo de técnicas MAR. Fuente: elaboración propia.</p>
           </article>
@@ -1349,7 +1392,7 @@ function Metodologia({ currentMetodoView, setCurrentMetodoView }) {
       </p>
 
       <div className="metodo-hero">
-        <img src="./images/Metodologia_SIGMMA-MAR.png" alt="Metodología general SIGMMA-MAR" className="metodo-image" onClick={() => setZoomedImage("./images/Metodologia_SIGMMA-MAR.png")} />
+        <img src="./images/Metodologia_SIGMMA-MAR.png" loading="lazy" width="4536" height="3024" alt="Metodología general SIGMMA-MAR" className="metodo-image" onClick={() => setZoomedImage("./images/Metodologia_SIGMMA-MAR.png")} />
         <p className="metodo-caption">Figura 5. Metodología general SIGMMA-MAR para la selección del grupo de técnicas de recarga gestionada de acuíferos. Fuente: elaboración propia.</p>
       </div>
 
@@ -4041,7 +4084,9 @@ function FaseAHP({ onGoPhase3 } = {}) {
     <>
       <Phase2Intro activeRoute={route} setActiveRoute={setRoute} />
 
-      <Phase2RouteA activeRoute={route} onSelectRoute={setRoute} onGoPhase3={onGoPhase3} />
+      <React.Suspense fallback={<p>Cargando la Fase 2…</p>}>
+        <Phase2RouteA activeRoute={route} onSelectRoute={setRoute} onGoPhase3={onGoPhase3} />
+      </React.Suspense>
     </>
   );
 }
@@ -4107,7 +4152,7 @@ function Dashboard() {
   // ✅ NUEVO: leer casos desde storage
   const [casesObj, setCasesObj] = useState(() => loadSigmmaState({}).cases);
   const [q, setQ] = useState("");
-  const { activeCaseId, setActiveCaseId } = useCasesStore();
+  const { cases, activeCaseId, setActiveCaseId } = useCasesStore();
   const routeAPollRef = useRef(null);
   const latestActiveCaseIdRef = useRef(activeCaseId);
 
@@ -4173,9 +4218,14 @@ function Dashboard() {
         requestRouteAExport(caseData);
         return;
       }
+      if (reportId === "rutaB" || reportId === "comparativa") {
+        // Los resultados de la Fase 2 están en el almacén de casos
+        void exportarFicha(cases?.[caseData?.id] || caseData, reportId);
+        return;
+      }
       exportCaseToPDFLegacy(caseData, reportId);
     },
-    [requestRouteAExport]
+    [cases, requestRouteAExport]
   );
   // ✅ NUEVO: actualizar cuando Fase 1 guarde cambios
   useEffect(() => {

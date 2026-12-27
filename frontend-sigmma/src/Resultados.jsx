@@ -1,8 +1,9 @@
 import React, { useMemo, useCallback, useState, useEffect } from "react";
-import { jsPDF } from "jspdf";
 import { CATALOG, computeRouteAScores, validateMinimumScenario, MIN_REQUIRED } from "./catalog/catalog.js";
 import { useCasesStore } from "./store/useCasesStore.js";
 import { TECH_GROUPS } from "./marTechniques.js";
+import { ComparacionRutas, ResultadoRutaB } from "./rutaB/ResultadoRutaB.jsx";
+import "./rutaB/rutaB.css";
 
 const SCENARIO1_REQUIRED_IDS = ["V8", "V14", "V15", "V16", "V22", "V23"];
 const PHASE2_REQUIRED_IDS = [
@@ -155,7 +156,8 @@ function describeVariableValue(variable) {
       if (!input) return;
       const value = input.value;
       if (isEmptyValue(value)) return;
-      const label = input.label || input.key || "Dato";
+      const nombre = (input.label || input.key || "Dato").replaceAll("_", " ");
+      const label = nombre[0].toUpperCase() + nombre.slice(1);
       pieces.push(`${label}: ${String(value)}`);
     });
   }
@@ -527,8 +529,7 @@ const BASE_CARD_STYLE = {
 
 export default function Resultados({ ready = false }) {
   const { activeCase } = useCasesStore();
-  console.log("Datos AHP en Fase 3:", activeCase?.phase2?.ahpResults);
-  console.log("Datos AHP en Fase 3:", activeCase?.phase2?.ahpResults);
+  const resultadosRutaB = Object.values(activeCase?.phase2?.routeB || {});
   const mapUploads = activeCase?.mapUploads || {};
   const mapMeta = activeCase?.mapMeta || {};
   const title = "Fase 3 - Resultados";
@@ -641,9 +642,6 @@ export default function Resultados({ ready = false }) {
     return rows.map((row) => ({ ...row, rank: rankMap.get(row.id) || "-" }));
   }, [ahpMatrixIds, ahpResults]);
   const wlcResults = useMemo(() => activeCase?.phase2?.wlcResults ?? null, [activeCase]);
-  useEffect(() => {
-    console.log("Datos WLC recibidos:", activeCase?.phase2?.wlcResults);
-  }, [activeCase?.phase2?.wlcResults]);
   const wlcGroupKeys = useMemo(() => {
     if (!Array.isArray(wlcResults?.rows) || !wlcResults.rows.length) return [];
     const firstScores = wlcResults.rows[0].scores || {};
@@ -1396,6 +1394,7 @@ export default function Resultados({ ready = false }) {
   ]);
 
   const handleExport = useCallback(async () => {
+    const { jsPDF } = await import("jspdf");
     const doc = new jsPDF({
       orientation: "portrait",
       unit: "pt",
@@ -2385,7 +2384,6 @@ export default function Resultados({ ready = false }) {
                     width: "100%",
                     borderCollapse: "collapse",
                     borderSpacing: 0,
-                    minWidth: 480,
                     border: "1px solid rgba(148, 163, 184, 0.35)",
                   }}
                 >
@@ -2920,6 +2918,19 @@ export default function Resultados({ ready = false }) {
           )}
         </div>
       </div>
+      <div className="rb-panel">
+        <h3>Ruta B</h3>
+        {resultadosRutaB.length ? (
+          <>
+            {resultadosRutaB.map((r) => (
+              <ResultadoRutaB key={r.escenario} resultado={r} />
+            ))}
+            <ComparacionRutas caso={activeCase} />
+          </>
+        ) : (
+          <p>Este caso todavía no se ha calculado con la Ruta B. Hazlo en Metodología, Fase 2, Ruta B.</p>
+        )}
+      </div>
       <div
         style={{
           ...BASE_CARD_STYLE,
@@ -2976,7 +2987,8 @@ export default function Resultados({ ready = false }) {
         >
           <img
             src="./images/Recarga_ejemplo.png"
-            alt="Visualización en construcción"
+            alt="Ejemplo de recarga gestionada de acuíferos"
+            loading="lazy"
             style={{ width: "100%", height: "auto", objectFit: "cover", borderRadius: 12 }}
           />
         </div>

@@ -5,6 +5,7 @@ import { RouteBStagesFigure } from "./RouteBStagesFigure.jsx";
 import { TECH_GROUPS } from "./marTechniques";
 import { useCasesStore } from "./store/useCasesStore.js";
 import { SCENARIO_INFO } from "./phase2Scenarios.js";
+import RutaBPanel from "./rutaB/RutaBPanel.jsx";
 
 // Mapeo: módulos del cat&aacute;logo -> m&oacute;dulos legacy de tu Fase 1
 const LEGACY_MODULE_MAP = {
@@ -9990,7 +9991,9 @@ const renderScoreControl = (item) => {
         </div>
 
         <div style={{ marginTop: 12 }}>
-          <div ref={routeBRef} />
+          <div ref={routeBRef}>
+            {activeRoute === "B" ? <RutaBPanel /> : null}
+          </div>
         </div>
       </div>
     </div>

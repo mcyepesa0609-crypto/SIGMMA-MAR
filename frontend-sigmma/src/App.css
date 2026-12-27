@@ -340,6 +340,7 @@ h2 {
 
 .metodo-image {
   max-width: 100%;
+  height: auto;
   border-radius: 1rem;
   box-shadow: 0 16px 32px rgba(15, 23, 42, 0.2);
 }
@@ -423,6 +424,7 @@ h2 {
 
 .intro-image {
   max-width: 100%;
+  height: auto;
   border-radius: 2rem;
   display: block;
   margin: 0 auto 0.8rem;
@@ -2409,5 +2411,16 @@ h2 {
   .landing-logo {
     top: auto;
     bottom: 160px;
+  }
+}
+
+/* Tablas de resultados en pantallas angostas: que una palabra larga no ensanche la página */
+@media (max-width: 900px) {
+  .content td {
+    overflow-wrap: anywhere;
+  }
+
+  .rb-tabla td {
+    overflow-wrap: normal;
   }
 }
